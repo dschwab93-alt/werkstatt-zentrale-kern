@@ -1,0 +1,40 @@
+/* Etiketten-Studio (31.12.2026) */
+#tab-etiketten .st{display:grid;grid-template-columns:190px minmax(0,1fr) 270px;gap:12px;padding:12px;height:100%;box-sizing:border-box}
+.st>div{overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:0}
+.st h2{margin:6px 0 0;color:var(--muted);text-transform:uppercase}
+.st label{display:flex;flex-direction:column;gap:2px;color:var(--muted)}
+.st .reihe{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.st .reihe>label{flex:1;min-width:64px}
+.st .reihe input:not([type=checkbox]),.st .reihe select{width:100%;min-width:0}
+.st input[type=number]{width:72px}
+.st-werk{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.st-buehne{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:auto;padding:20px;min-height:260px}
+.st-blatt{position:relative;background:#fff;box-shadow:0 4px 18px #0008;flex:none;touch-action:none;user-select:none}
+.st-blatt canvas{display:block;width:100%;height:100%}
+.st-alle{display:flex;flex-wrap:wrap;gap:8px;max-height:210px;overflow:auto;flex:none}
+.st-alle:empty{display:none}
+.st-alle canvas{height:60px;width:auto;border-radius:2px;cursor:pointer;display:block}
+.st-karte{display:flex;flex-direction:column;gap:3px;border:2px solid transparent;border-radius:4px;padding:2px;align-items:center}
+.st-karte.an{border-color:var(--accent)}
+.st-karte.aus canvas{opacity:.3}
+.st .st-karte label{flex-direction:row;align-items:center;gap:4px}
+.st .st-karte input{width:52px}
+.st-el{position:absolute;box-sizing:border-box;border:1px dashed #4c8dff55;cursor:move}
+.st-el.an{border:2px solid #4c8dff}
+.st-el.an i{position:absolute;right:-7px;bottom:-7px;width:12px;height:12px;background:#4c8dff;border-radius:2px;cursor:nwse-resize}
+.st-liste button{display:flex;justify-content:space-between;gap:6px;width:100%;text-align:left;margin-bottom:4px}
+.st textarea{resize:vertical}
+.st-symbole{display:flex;flex-wrap:wrap;gap:3px}
+.st-symbole button{min-width:28px;padding:2px}
+#stDruckbereich{display:none}
+@media print{
+  body.st-druck{display:block;background:#fff;margin:0}
+  body.st-druck>*{display:none!important}
+  body.st-druck>#stDruckbereich{display:block!important}
+  #stDruckbereich .seite{position:relative;overflow:hidden;break-after:page}
+  #stDruckbereich .seite:last-child{break-after:auto}
+  #stDruckbereich img{position:absolute;display:block}
+}
+
+.st-karte.mark{background:var(--active);border-color:var(--accent)}
+#grRows tr.mf-an,tr:has(input.sel:checked),tr:has(input.d3-mark:checked),.karte:has(input.d3-mark:checked){background:var(--active)}

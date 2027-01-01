@@ -1,0 +1,13 @@
+[Unit]
+Description=G-Code-Dienst (Werkstatt-Zentrale)
+After=network-online.target
+
+[Service]
+User=tafel
+ExecStart=/usr/bin/python3 /opt/gcode-dienst/gcode_dienst.py
+Restart=always
+NoNewPrivileges=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

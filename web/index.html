@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkstatt-Zentrale</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="dateien.css">
+<link rel="stylesheet" href="zentrale.css">
+<link rel="stylesheet" href="profi.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+  <h1><img src="assets/icons/logo.png" alt="">Werkstatt-Zentrale</h1>
+  <div class="kopfleiste">
+  <span id="ort"></span>
+  <span id="printerStatus" class="status">Drucker nicht verbunden</span>
+  <span id="rollInfo" class="status small"></span>
+  <button id="btnConnect" class="primary">Drucker verbinden</button>
+  <button id="btnDisconnect" hidden>Trennen</button>
+  <button id="btnQuit" title="Zentrale beenden">⏻</button>
+  </div>
+<aside id="baum">
+    <nav class="tabs">
+      <button data-tab="frag">Jarvis</button>
+      <button data-tab="browser">Browser</button>
+      <h6>Bestand</h6>
+      <button data-tab="partdb">Part-DB</button>
+      <button data-tab="grocy">Grocy</button>
+      <button data-tab="spoolman">Spoolman</button>
+      <button data-tab="bestellen">Bestellen</button>
+      <h6>3D-Druck &amp; CAD</h6>
+      <button data-tab="dateien">STL</button>
+      <button data-tab="dreimf">3MF</button>
+      <button data-tab="gcodes">G-Codes</button>
+      <button data-tab="editor" hidden>3D-Editor</button>
+      <button data-tab="generatoren">Generatoren</button>
+      <button data-tab="cad">CAD</button>
+      <button data-tab="pcb">Platinen</button>
+      <button data-tab="code">Code</button>
+      <button data-tab="drucker1">Drucker1</button>
+      <button data-tab="drucker2">Drucker2</button>
+      <button data-tab="kosten">Kosten</button>
+      <h6>Werkstatt</h6>
+      <button data-tab="vorhaben">Projekte</button>
+      <button data-tab="etiketten">Etiketten</button>
+      <button data-tab="esphome" hidden>ESPHome</button>
+      <button data-tab="ha">Home Assistant</button>
+      <h6>Privat</h6>
+      <button data-tab="fotos">Fotos</button>
+      <h6>System</h6>
+      <button data-tab="werkzeuge">Geräte-Zentrale</button>
+      <button data-tab="settings">Einstellungen</button>
+    </nav>
+    <div id="baumExtra"></div>
+  </aside>
+</header>
+
+<main>
+  <div class="content">
+    <!-- ================= Part-DB ================= -->
+    <section class="tab panel" id="tab-etiketten" hidden></section>
+
+<section class="tab panel" id="tab-frag" hidden>
+      <div class="page pad frag">
+        <style>
+    .jv{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:24px}
+    #jvKern{width:150px;height:150px;border-radius:50%;border:2px solid #3b82f680;cursor:pointer;background:radial-gradient(circle,#fff 0,#60a5fa 18%,#1d4ed8 45%,transparent 70%)}
+    #jvKern.an{animation:jvPuls 1.1s ease-in-out infinite}
+    @keyframes jvPuls{50%{transform:scale(1.08);box-shadow:0 0 40px #3b82f6}}
+    .jv h2{letter-spacing:.5em;margin:0}
+    .jv #fragVerlauf{align-self:stretch;max-height:42vh;overflow:auto}
+    #fragText{width:min(640px,100%);text-align:center}
+  </style>
+  <div class="jv">
+    <button id="jvKern" title="Antippen und sprechen"></button>
+    <h2>JARVIS</h2>
+    <p class="hint" id="jvStatus">Tippe auf den Kern und sprich</p>
+    <input id="fragText" placeholder="… oder tippen" autocomplete="off">
+    <div id="fragVerlauf"></div>
+  </div>
+  </div>
+</section>
+
+    <section class="tab panel" id="tab-drucker1" hidden></section>
+    <section class="tab panel" id="tab-drucker2" hidden></section>
+    <section class="tab panel" id="tab-kosten" hidden></section>
+    <section class="tab panel" id="tab-funde" hidden></section>
+    <section class="tab panel" id="tab-browser" hidden></section>
+    <section class="tab panel" id="tab-editor" hidden><iframe id="editorFrame" title="3D-Editor (SketchForge)" allow="clipboard-read; clipboard-write" style="width:100%;height:calc(100vh - 78px);border:0"></iframe></section>
+    <section class="tab panel" id="tab-ha" hidden><div id="haSeite"><p class="muted">Home Assistant wird geladen … (nur im Programmfenster der Zentrale)</p></div></section>
+    <section class="tab panel" id="tab-esphome" hidden><iframe id="espFrame" title="ESPHome Device Builder" allow="serial; clipboard-read; clipboard-write" style="width:100%;height:calc(100vh - 78px);border:0"></iframe></section>
+    <section class="tab panel" id="tab-fotos" hidden><h2>Fotos</h2><p>Sortieren, Gesichter und Doppelte macht digiKam lokal auf diesem PC.</p><button id="fotosStart">digiKam öffnen</button></section>
+    <section class="tab panel" id="tab-vorhaben" hidden></section>
+    <section class="tab panel" id="tab-gcodes" hidden></section>
+    <section class="tab panel" id="tab-cad" hidden></section>
+    <section class="tab panel" id="tab-generatoren" hidden></section>
+    <section class="tab panel" id="tab-pcb" hidden></section>
+    <section class="tab panel" id="tab-code" hidden></section>
+
+    <section class="tab panel" id="tab-partdb" hidden>
+      <div class="subtabs"><button data-sub="parts">Bauteile</button><button data-sub="locs">Lagerorte / Kisten</button></div>
+      <div data-subpage="parts" class="page">
+        <div class="toolbar">
+          <input id="pdSearch" type="search" placeholder="Bauteil, Kategorie, Lagerort suchen…">
+          <select id="pdCategory"><option value="">Alle Kategorien</option></select>
+          <label><input id="pdHidePrinted" type="checkbox"> Gedruckte ausblenden</label>
+          <button id="pdReload" title="Neu laden">⟳</button>
+        </div>
+        <div class="toolbar sub">
+          <span class="muted small">☑ = in der Warteschlange</span>
+          <button id="pdSelAll">Alle sichtbaren</button><button id="pdSelNone">Keine</button>
+          <span class="grow"></span>
+          <label><input id="pdShorten" type="checkbox" checked> Name kürzen</label>
+          <label><input id="pdQr" type="checkbox"> mit QR-Code</label>
+        </div>
+        <div class="list"><table>
+          <thead><tr><th style="width:28px"></th><th>Bauteil</th><th>Kategorie</th><th>Lagerort</th><th style="width:130px">Bestand</th><th style="width:24px"></th><th style="width:44px"></th></tr></thead>
+          <tbody id="pdRows"></tbody>
+        </table></div>
+      </div>
+      <div data-subpage="locs" class="page">
+        <p class="hint pad">Kisten-Etikett: Name des Lagerorts mit QR-Code – Scannen öffnet den Inhalt in Part-DB. Für QR-Codes sind Etiketten ab 14 mm Breite besser lesbar.</p>
+        <div class="list"><table><tbody id="pdLocRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= Grocy ================= -->
+    <section class="tab panel" id="tab-grocy" hidden>
+      <div class="subtabs"><button data-sub="stock">Bestand</button><button data-sub="scan">Scannen</button><button data-sub="shop">Einkaufsliste</button></div>
+      <div data-subpage="stock" class="page">
+        <div class="toolbar">
+          <input id="grSearch" type="search" placeholder="Produkt oder Barcode suchen…">
+          <select id="grLocation"><option value="">Alle Lagerorte</option></select>
+          <label><input id="grOnlyStock" type="checkbox"> nur vorrätige</label>
+          <label title="Filament wird in Spoolman geführt und unter Bestellen nachbestellt"><input id="grFilament" type="checkbox"> Filament zeigen</label>
+          <label title="Barcode des Produkts aufs Etikett drucken"><input id="grBarcode" type="checkbox"> Barcode aufs Etikett</label>
+          <button id="grReload" title="Neu laden">⟳</button>
+        </div>
+        <div class="list"><table>
+          <thead><tr><th>Produkt</th><th>Lagerort</th><th style="width:170px">Bestand</th><th>MHD</th><th style="width:24px"></th><th style="width:80px"></th></tr></thead>
+          <tbody id="grRows"></tbody>
+        </table></div>
+      </div>
+      <div data-subpage="scan" class="page pad">
+        <p class="hint">Barcode-Scanner (USB/Bluetooth) einfach scannen – oder Nummer eintippen und Enter.</p>
+        <div class="toolbar flat">
+          <select id="grScanMode"><option value="add">+ Einkauf</option><option value="consume">− Verbrauch</option><option value="label">🏷 Etikett</option></select>
+          <input id="grScanInput" type="search" placeholder="Barcode…" autocomplete="off">
+          <button id="grScanBtn" class="primary">Suchen</button>
+          <label title="Bekannte Produkte ohne Rückfrage mit Menge 1 buchen"><input id="grQuick" type="checkbox"> Schnellmodus</label>
+        </div>
+        <div id="grScanResult"></div>
+      </div>
+      <div data-subpage="shop" class="page">
+        <div class="toolbar">
+          <input id="grShopAdd" type="search" placeholder="Hinzufügen und Enter (Produktname oder freier Text)…">
+          <button id="grShopClear">Erledigte entfernen</button>
+        </div>
+        <div class="list"><table><tbody id="grShopRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= Spoolman ================= -->
+    <section class="tab panel" id="tab-spoolman" hidden>
+      <div class="page">
+        <div class="toolbar">
+          <input id="smSearch" type="search" placeholder="Spule, Hersteller, Material, #Nr. suchen…">
+          <select id="smLocation"><option value="">Alle Lagerorte</option></select>
+          <select id="smStand"><option value="">Alle Zustände</option><option value="voll">voll (unbenutzt)</option><option value="offen">angebrochen</option><option value="ohne">ohne Gewichtsangabe</option></select>
+          <label><input id="smArchived" type="checkbox"> archivierte</label>
+          <button id="smReload" title="Neu laden">⟳</button>
+        </div>
+        <div class="toolbar sub">
+          <strong>📡 RFID</strong> <span id="smLeser">…</span>
+          <strong id="smNr" style="font-size:2.4em;line-height:1"></strong>
+          <span id="smScan">Spule an den Leser halten.</span>
+          <span class="grow"></span>
+          <label><input id="smOffen" type="checkbox"> nur noch einzulesen</label>
+          <strong id="smZahl"></strong>
+        </div>
+        <div class="toolbar sub">
+          <button id="smNewFil">＋ Neues Filament</button>
+          <button id="smWiegen">⚖ Wiegen</button> <button id="smBox" title="Angehakte Spulen auf ein Box-Etikett">📦 Box-Etikett</button> <button id="smRefill">♻ Refill</button> <button id="smNew">＋ Neue Spule</button>
+          <span class="muted small">☑ = in der Warteschlange</span>
+          <button id="smSelAll">Alle sichtbaren</button><button id="smSelNone">Keine</button>
+          <span class="grow"></span>
+          <span class="hint">Tags stimmen mit SpoolTag am Handy überein.</span>
+        </div>
+        <div class="list"><table>
+          <thead><tr><th style="width:28px"></th><th style="width:24px"></th><th>Spule</th><th style="width:130px">Rest</th><th>Lagerort</th><th style="width:24px"></th><th style="width:54px">Tags</th><th></th><th style="width:150px"></th></tr></thead>
+          <tbody id="smRows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="tab panel" id="tab-bestellen" hidden><h2>Filament nachbestellen</h2><div id="beListe"></div></section>
+
+    <section class="tab panel" id="tab-drucker" hidden>
+      <div class="page"><div id="drKarten" style="display:flex;gap:12px;flex-wrap:wrap;overflow:auto"></div></div>
+    </section>
+
+    <section class="tab panel" id="tab-werkzeuge" hidden>
+      <div class="page scroll">
+        <div id="wzKacheln" class="kacheln"></div>
+        <h2>ESPHome-Projekte <button id="wzNeu">⟳</button></h2>
+        <div id="wzProjekte" class="kacheln"></div>
+        <div class="karte" id="wzBauKarte" hidden><h3 id="wzBauTitel">Auftrag</h3><pre id="wzBau" style="max-height:420px"></pre></div>
+        <div class="karte" id="wzLogKarte" hidden><h3 id="wzLogTitel">Protokoll</h3><pre id="wzLog" style="max-height:420px"></pre></div>
+      </div>
+    </section>
+
+    <!-- ================= 3D-Dateien ================= -->
+    <section class="tab panel" id="tab-dreimf" hidden><p class="muted">3MF für deine Drucker. Zum Ablegen die 3MF aus Orca in den Ordner des Produkts speichern. Klick wählt aus, rechts geht es weiter.</p><div id="mfListe"></div></section>
+<section class="tab panel" id="tab-dateien" hidden>
+      <div class="page scroll pad">
+        <label id="d3Zone" class="d3-zone"><b>Dateien oder ZIP hierher ziehen</b><span>oder klicken zum Auswählen</span>
+          <input id="d3Wahl" type="file" multiple hidden accept=".zip,.stl,.3mf"></label>
+        <div id="d3Eingang"></div>
+        <div class="toolbar d3-leiste"><input id="d3Suche" type="search" placeholder="Alles durchsuchen…">
+          <button data-leer="Drucker1">OrcaSlicer Drucker1</button><button data-leer="Drucker2">OrcaSlicer Drucker2</button>
+          <select id="d3Modus" title="Welche Einstellungen Orca bekommt"><option value="ersteller">⚙️ Druckwerte des Erstellers</option><option value="eigen">⚙️ Meine Voreinstellungen</option></select>
+          <button id="d3Funde">Ganzer PC</button>
+          <button id="d3Browser" class="primary" title="Öffnet den Reiter Browser">🌐 Modelle suchen</button>
+          <button id="d3Neu" title="Neu laden">⟳</button></div>
+        <div id="d3Pfad" class="d3-pfad"></div>
+        <p class="hint" id="d3Info"></p>
+        <div id="d3Liste" class="d3-raster"></div>
+        <datalist id="d3Produkte"></datalist>
+      </div>
+    </section>
+
+    <!-- ================= Einstellungen ================= -->
+    <section class="tab panel" id="tab-settings" hidden>
+      <div class="page pad settings">
+        <h2>Verbindungen</h2>
+        <p class="hint">Schlüssel bleiben auf diesem PC (config.json) und werden nie an den Browser gegeben. Leeres Schlüsselfeld = bisherigen Schlüssel behalten.</p>
+        <fieldset><legend>🔩 Part-DB</legend>
+          <label class="dlg-field"><span>Adresse</span><input id="setPdUrl" placeholder="http://192.0.2.17"></label>
+          <label class="dlg-field"><span>API-Token</span><input id="setPdToken" type="password" placeholder="Bearer tcp_…"></label>
+        </fieldset>
+        <fieldset><legend>🥫 Grocy</legend>
+          <label class="dlg-field"><span>Adresse</span><input id="setGrUrl" placeholder="http://192.0.2.3:9192"></label>
+          <label class="dlg-field"><span>API-Schlüssel</span><input id="setGrKey" type="password" placeholder="Grocy → Zahnrad → API-Schlüssel verwalten"></label>
+        </fieldset>
+        <fieldset><legend>🧵 Spoolman</legend>
+          <label class="dlg-field"><span>Adresse</span><input id="setSmUrl" placeholder="http://192.0.2.16:7912"></label>
+        </fieldset>
+        <fieldset><legend>⏻ Home Assistant (Drucker einschalten)</legend>
+          <label class="dlg-field"><span>Adresse</span><input id="setHaUrl" placeholder="http://homeassistant.local:8123"></label>
+          <label class="dlg-field"><span>Zugriffstoken</span><input id="setHaToken" type="password"></label>
+        </fieldset>
+        <fieldset><legend>🎙 Sprachassistent</legend>
+          <label class="dlg-field"><span>Anthropic-Schlüssel</span><input id="setAiKey" type="password" placeholder="sk-ant-…"></label>
+        </fieldset>
+        <div class="row"><button id="setSave" class="primary">Speichern und verbinden</button><span id="setMsg" class="hint"></span></div>
+        <h2>📱 Handy-App</h2>
+        <p class="hint">Android-App „Part-DB“ (PartDB-Mobil.apk): in der App ⚙ → <b>QR scannen</b> und diesen Code scannen – Adresse und Token werden übernommen.</p>
+        <div class="row"><button id="setMobile">Handy-App einrichten</button></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= Etiketten (immer sichtbar) ================= -->
+  <aside class="panel side">
+    <div id="inspektor"></div>
+    <div class="block">
+      <h2>Etiketten-Warteschlange <span id="queueCount" class="muted"></span></h2>
+      <p class="hint">Einmal <b>📡 Einlesen</b> drücken, danach nur noch die nächste Karte antippen. Ausgelassene gelten als übersprungen.</p>
+      <div class="row"><button id="smPruef">🔍 Welche Spule ist das?</button></div>
+      <div class="row"><input id="aiText" placeholder="🎤 drücken: „in Box 1 ist #1 bis #5“" style="flex:1"><button id="aiMik" title="Ins PC-Mikrofon sprechen">🎤</button><button id="aiGo">🎙 Box</button></div>
+      <p id="folgeInfo" class="hint" style="font-size:18px"></p>
+      <div id="queueList" class="queue"></div>
+      <div class="row end"><button id="btnClearQueue" class="small-btn">Leeren</button></div>
+    </div>
+    <div class="block">
+      <h2>Eigener Text</h2>
+      <textarea id="customText" rows="2" placeholder="Ein Etikett pro Zeile · | = Zeilenumbruch"></textarea>
+      <div class="row end"><button id="btnAddText">Hinzufügen</button></div>
+    </div>
+    <div class="block">
+      <h2>Vorschau</h2>
+      <div class="preview-wrap"><canvas id="preview"></canvas></div>
+    </div>
+    <details class="block" id="labelSettings">
+      <summary><h2>Etikett-Einstellungen</h2></summary>
+      <div class="field"><span>Größe</span>
+        <select id="lblSize">
+          <option value="40x12">40 × 12 mm</option><option value="30x12">30 × 12 mm</option>
+          <option value="30x14">30 × 14 mm</option><option value="30x15">30 × 15 mm</option>
+          <option value="40x14">40 × 14 mm</option><option value="50x15">50 × 15 mm</option>
+          <option value="40x20">40 × 20 mm</option><option value="50x25">50 × 25 mm</option>
+          <option value="50x28">50 × 28 mm</option>
+          <option value="custom">Eigene…</option>
+        </select></div>
+      <div class="field" id="lblCustom" hidden><span>Länge × Breite (mm)</span>
+        <span><input id="lblLen" type="number" min="10" max="200" value="40"> × <input id="lblWid" type="number" min="5" max="24" value="12"></span></div>
+      <div class="field"><span>Max. Schriftgröße (pt)</span><input id="lblMaxFont" type="number" min="6" max="60" value="22"></div>
+      <div class="field"><span>Fett</span><input id="lblBold" type="checkbox" checked></div>
+      <div class="field"><span>Druckdichte</span><select id="lblDensity"><option>1</option><option selected>2</option><option>3</option></select></div>
+      <div class="field"><span>Versatz X / Y (mm)</span><span><input id="lblOffX" type="number" step="0.5" value="0"> <input id="lblOffY" type="number" step="0.5" value="0"></span></div>
+    </details>
+    <div class="block">
+      <button id="btnPrint" class="primary big" disabled>Drucken</button>
+      <button id="btnCancel" class="big" hidden>Abbrechen</button>
+      <div class="progress"><div id="bar"></div></div>
+      <p id="printMsg" class="hint"></p>
+    </div>
+  </aside>
+</main>
+<footer id="fuss"></footer>
+
+<dialog id="dialog">
+  <h3 id="dlgTitle"></h3>
+  <div id="dlgBody"></div>
+  <div class="row end"><button id="dlgCancel">Abbrechen</button><button id="dlgOk" class="primary">OK</button></div>
+</dialog>
+<dialog id="qrDialog">
+  <h3>Handy-App einrichten</h3>
+  <p class="hint">Enthält deinen Part-DB-Token – nur selbst scannen, nicht fotografieren oder teilen.</p>
+  <img id="qrImg" alt="Einrichtungs-QR" style="display:block;margin:12px auto;image-rendering:pixelated;background:#fff;padding:8px">
+  <div class="row end"><button id="qrClose" class="primary">Fertig</button></div>
+</dialog>
+<div id="toasts"></div>
+
+<script>
+// Skripte nacheinander laden und bei Verbindungsabbruch wiederholen –
+// parallele Abrufe an den lokalen Server brechen unter Windows gelegentlich ab.
+(async () => {
+  const files = ["lib/niimbluelib.min.js", "lib/qrcode.js", "lib/JsBarcode.all.min.js",
+    "js/core.js", "js/mehrfach.js", "js/tasten.js", "js/labels.js", "js/printer.js", "js/kacheln.js", "js/partdb.js", "js/grocy.js", "js/spoolman.js", "js/etiketten.js", "js/drucker.js", "js/gcodeview.js", "js/gcodes.js", "js/werkzeuge.js", "js/bestellen.js", "js/surfen.js", "js/teileliste.js", "js/vorhaben.js", "js/dateien.js", "js/main.js", "js/symbole.js", "js/shell.js", "js/inspektor.js", "js/bibliothek.js", "js/neu.js", "js/kiste.js", "js/jarvis.js", "js/projekte.js", "js/geraete.js", "js/generatoren.js", "js/ordnen.js", "js/kosten.js"];
+  const load = (src) => new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(); };
+    document.body.appendChild(s);
+  });
+  for (const f of files) {
+    for (let i = 0; ; i++) {
+      try { await load(i ? `${f}?retry=${i}` : f); break; }
+      catch {
+        if (i >= 5) { document.body.insertAdjacentHTML("afterbegin", `<p style="color:#c2410c;padding:12px">Konnte ${f} nicht laden – bitte Fenster neu laden (F5).</p>`); return; }
+        await new Promise(r => setTimeout(r, 300 * (i + 1)));
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>

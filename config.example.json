@@ -1,0 +1,20 @@
+{
+  "partdb": {
+    "url": "",
+    "token": ""
+  },
+  "grocy": {
+    "url": "",
+    "key": ""
+  },
+  "spoolman": {
+    "url": ""
+  },
+  "anthropic": {
+    "key": ""
+  },
+  "ha": {
+    "url": "",
+    "token": ""
+  }
+}

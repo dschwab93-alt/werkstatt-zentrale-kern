@@ -1,0 +1,55 @@
+/* Werkstatt-Zentrale: ein Theme für alle Reiter (2026-12-27) */
+:root{color-scheme:dark;
+  --bg:#161719;--panel:#1d1f22;--raise:#25282c;--text:#dfe2e6;--muted:#878e98;--line:#2e3136;
+  --accent:#4c8dff;--accent-text:#fff;--ok:#3fbf7f;--warn:#f06a5f;--hover:#24272b;--active:#22324d;
+  --mono:"Cascadia Mono",Consolas,monospace}
+body{font-size:12.5px;display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:40px minmax(0,1fr) 24px}
+button,input,select,textarea{border-radius:3px;background:var(--raise);border-color:var(--line)}
+button{padding:4px 10px;min-height:26px}
+input,textarea{background:var(--bg)} input,select{min-height:26px;padding:3px 8px}
+input[type=checkbox]{min-height:0;accent-color:var(--accent)}
+button:hover:not(:disabled){border-color:#4a4f57;background:#2d3136}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover:not(:disabled){background:#3b7ae8;border-color:#3b7ae8}
+button.active{border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#3a3e45;border:2px solid transparent;background-clip:padding-box;border-radius:6px}
+h2{font-size:10.5px;font-weight:600;letter-spacing:.08em}
+.i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none;pointer-events:none}
+.punkt{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);vertical-align:1px;pointer-events:none}
+.punkt.an{background:var(--ok)}.punkt.aus{background:var(--warn)}
+
+/* Rahmen */
+header{display:contents}
+header h1{grid-area:1/1;margin:0;padding:0 12px;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+header h1 img{width:22px;height:22px}
+.kopfleiste{grid-area:1/2;display:flex;gap:8px;align-items:center;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+#ort{font-weight:600;margin-right:auto}
+#baum{grid-area:2/1;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding-bottom:12px}
+#baum h6,nav.tabs h6{margin:0;padding:12px 14px 4px;font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#666d77}
+nav.tabs{display:flex;flex-direction:column;gap:0}
+nav.tabs button,#baum .zweig{display:flex;align-items:center;gap:9px;width:100%;min-height:28px;padding:0 14px;border:0;border-left:2px solid transparent;border-radius:0;background:none;color:#b8bec7;text-align:left;font-weight:400;white-space:nowrap}
+nav.tabs button:hover,#baum .zweig:hover:not(:disabled){background:var(--hover)}
+nav.tabs button.active{background:var(--active);color:#fff;border-left-color:var(--accent);box-shadow:none}
+#baum .zweig>span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis}
+#baum .zweig small{color:var(--muted);font:11px var(--mono)}
+#fuss{grid-area:3/1/4/3;display:flex;gap:18px;align-items:center;padding:0 12px;background:var(--panel);border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+#fuss span{display:flex;gap:6px;align-items:center}
+
+main{grid-area:2/2;grid-template-columns:minmax(0,1fr) 304px;gap:0;padding:0;height:100%}
+main.breit{grid-template-columns:minmax(0,1fr) 304px}
+body:not(.mit-etikett) .side .block{display:none}
+body.ohne-rechts main{grid-template-columns:minmax(0,1fr)}body.ohne-rechts main>aside{display:none}
+#inspektor{order:9}.side>.block:nth-of-type(4){order:-2}.side>#labelSettings{order:2}.side>.block:last-child{order:-1}
+.panel{border:0;border-radius:0;background:var(--bg);box-shadow:none}
+aside.side{background:var(--panel);border-left:1px solid var(--line);padding:0;gap:0}
+.side .block,#inspektor section{padding:10px 12px;border-bottom:1px solid var(--line)}
+#inspektor h2{margin-bottom:8px}
+.werte{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.werte dt{color:var(--muted)}.werte dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.mono,.werte dd,#drPos,#drInfo,.d3-text small,.datei small{font-family:var(--mono);font-size:11.5px}
+#inspektor .bild{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#e9ecf1;border-radius:3px;margin-bottom:8px}
+.leer{text-align:center;color:var(--muted);padding:14px 0}.leer img{width:48px;opacity:.25;display:block;margin:0 auto 8px}
+.geraet{cursor:pointer}.geraet:hover{background:var(--hover)}
+.balken{height:3px;background:var(--line);margin-top:6px}.balken i{display:block;height:100%;background:var(--accent)}
+@media(max-width:1100px){main,main.breit{grid-template-columns:minmax(0,1fr)}main>aside{display:none}}

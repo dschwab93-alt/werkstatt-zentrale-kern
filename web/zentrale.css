@@ -1,0 +1,239 @@
+/* Bausteine der Reiter; lädt zuletzt und gehört zu theme.css */
+
+/* Werkzeugleisten, Tabellen */
+.subtabs{background:var(--panel);padding:0 8px;gap:0}
+.subtabs button{height:34px;color:var(--muted)}.subtabs button.active{color:var(--text)}
+.toolbar{background:var(--panel);padding:6px 10px;gap:6px}
+.toolbar.sub{padding-top:6px}.toolbar.flat{background:none}
+th{background:var(--raise);padding:5px 10px;font-size:11px;cursor:pointer;user-select:none;white-space:nowrap}
+th[data-sort=auf]::after{content:" ↑";color:var(--accent)}th[data-sort=ab]::after{content:" ↓";color:var(--accent)}
+td{padding:3px 10px;height:30px}
+tbody tr:hover td{background:var(--hover)}
+tbody tr.gewaehlt td{background:var(--active)}
+td .sub{font-size:11px}
+.bar{border-radius:0;height:3px}
+.swatch{width:13px;height:13px}
+.hint{font-size:12px}
+.stell{grid-template-columns:70px 1fr 72px auto}
+
+/* Karten */
+.karte{background:var(--panel);border-radius:4px;padding:12px}
+.karte h3{font-size:10.5px;letter-spacing:.08em}
+#tab-drucker .page,.scroll{padding:10px;gap:10px}
+.spalte,.dr-seite{gap:8px}
+.notaus{background:#a92b2b;border-color:#c44}
+pre{background:#101113;border-radius:3px;font:11px/1.45 var(--mono)}
+.kacheln{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.kachel{background:var(--panel);border-radius:4px;padding:14px;gap:5px}
+.kachel span .i{width:22px;height:22px;color:var(--muted)}
+
+/* Spoolman: Tabelle oder Raster */
+body.sm-raster #smRows{gap:8px}
+body.sm-raster #smRows tr{border-radius:4px;border-color:var(--line);background:var(--panel);padding:10px}
+body.sm-raster #smRows tr:hover td,body.sm-raster #smRows tr.gewaehlt td{background:none}
+body.sm-raster #smRows tr.gewaehlt{border-color:var(--accent)}
+body:not(.sm-raster) #tab-spoolman table:has(#smRows){display:table}
+body:not(.sm-raster) #tab-spoolman table:has(#smRows) thead{display:table-header-group}
+body:not(.sm-raster) #smRows{display:table-row-group}
+body:not(.sm-raster) #smRows tr{display:table-row;border:0;border-radius:0;background:none;padding:0}
+body:not(.sm-raster) #smRows td{display:table-cell;border-bottom:1px solid var(--line);padding:3px 8px}
+body:not(.sm-raster) #smRows td.actions{display:table-cell;margin:0;white-space:nowrap}
+
+/* Etiketten */
+.eti{gap:12px}
+.eti-vorlagen button,.eti-vorlagen button.an{border-radius:3px;padding:8px 12px;font-size:12.5px}
+.eti-vorlagen button.an{background:var(--active);border-color:var(--accent);color:#fff}
+.eti-buehne{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:24px}
+#etiBild{border-radius:2px;box-shadow:0 2px 10px #0008}
+#etiText{font-size:16px;border-radius:3px}
+#etiDruck{padding:8px;font-size:13px}
+#tab-etiketten{overflow:auto;padding:12px}
+.big{padding:7px;font-size:13px}
+
+/* 3D-Dateien: Raster oder Liste */
+.d3-zone{flex-direction:row;justify-content:center;gap:10px;padding:10px;border-width:1px;border-radius:4px}
+.d3-zone b{font-size:12.5px}
+.d3-raster{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.d3-text{padding:8px 10px}.d3-text b{font-size:12.5px}
+.d3-karte:hover{transform:none}
+.d3-karte.gewaehlt{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.d3-bild,.d3-mosaik{background:#dfe2e7}
+.d3-orca button{padding:3px 6px;font-size:11.5px}
+.d3-orca button.primary,.d3-pfad .d3-orca button{background:var(--raise);border-color:var(--line);color:var(--text);font-weight:500}
+.d3-pfad{font-size:12.5px}
+body.d3-zeilen .d3-raster{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+body.d3-zeilen .d3-karte{flex-direction:row;align-items:center;flex:none;border-width:0 0 1px;border-radius:0;background:none}
+body.d3-zeilen .d3-bild,body.d3-zeilen .d3-mosaik{width:52px;height:40px;aspect-ratio:auto;flex:none}
+body.d3-zeilen .d3-text{flex:1;flex-direction:row;align-items:center;gap:14px;padding:2px 44px 2px 10px}
+body.d3-zeilen .d3-text b{flex:1}
+body.d3-zeilen .d3-text .d3-orca,body.d3-zeilen .d3-text button{margin:0}
+body.d3-zeilen .d3-weg{top:8px}
+
+/* Dialoge, Meldungen, Einstellungen */
+dialog{border-radius:5px;background:var(--panel);padding:0 16px 14px;box-shadow:0 18px 50px #000a}
+dialog h3{margin:0 -16px 12px;padding:9px 16px;font-size:12.5px;border-bottom:1px solid var(--line);background:var(--raise)}
+.toast{background:var(--raise);color:var(--text);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:3px}
+.toast.err{border-left-color:var(--warn);background:var(--raise)}
+#toasts{bottom:34px}
+fieldset{border-radius:4px;background:var(--panel)}
+.ansicht{display:inline-flex}.ansicht button{border-radius:0;margin-left:-1px}
+body.sm-raster #smRows{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-rows:max-content;align-content:start}
+body.sm-raster #smRows td{height:auto}
+body.sm-raster #smRows button{padding:2px 7px;min-height:23px}
+.werte dd{text-align:left}
+#tab-bestellen{overflow:auto;padding:12px}
+.settings h2{margin-top:14px}
+
+/* System steht unten in der Seitenleiste */
+#baum{display:flex;flex-direction:column}
+#baum>*,nav.tabs>*{flex:none}
+nav.tabs{display:contents}
+#baumExtra{order:1}
+nav.tabs h6:nth-of-type(4){order:2;margin-top:auto}
+nav.tabs [data-tab=werkzeuge],nav.tabs [data-tab=settings]{order:3}
+body:not(.in-dateien) #bBib{display:none}
+
+/* 3D-Dateien als Fotobibliothek */
+body:not(.d3-zeilen) .d3-raster{grid-template-columns:repeat(auto-fill,minmax(var(--kachel,200px),1fr));gap:6px}
+body:not(.d3-zeilen) .d3-karte{border-radius:3px}
+body:not(.d3-zeilen) .d3-bild,body:not(.d3-zeilen) .d3-mosaik{aspect-ratio:1}
+body:not(.d3-zeilen) .d3-text{padding:6px 8px;gap:2px}
+body:not(.d3-zeilen) .d3-text b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.d3-zeilen) .d3-karte .d3-orca{position:absolute;left:6px;right:6px;top:6px;margin:0;padding-right:34px;opacity:0;transition:opacity .12s}
+body:not(.d3-zeilen) .d3-karte:hover .d3-orca,body:not(.d3-zeilen) .d3-karte:focus-within .d3-orca{opacity:1}
+body:not(.d3-zeilen) .d3-karte .d3-weg{opacity:.75}body:not(.d3-zeilen) .d3-karte:hover .d3-weg{opacity:1}
+.d3-karte .d3-bild{cursor:pointer}
+.groesse{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.groesse input{width:110px;padding:0;min-height:0;background:none;accent-color:var(--accent)}
+body.d3-zeilen .groesse{display:none}
+#viewer{width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;padding:0;border:0;border-radius:0;background:#0d0e10}
+#viewer[open]{display:grid;grid-template-rows:40px minmax(0,1fr) 92px}
+.vw-kopf{display:flex;gap:8px;align-items:center;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.vw-kopf b{margin-right:auto}
+.vw-buehne{display:flex;align-items:center;gap:12px;padding:16px;min-height:0}
+.vw-buehne img{flex:1;min-width:0;height:100%;object-fit:contain;background:#dfe2e7;border-radius:3px}
+.vw-buehne button{height:64px}
+.vw-streifen{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--panel);border-top:1px solid var(--line)}
+.vw-streifen button{flex:none;width:92px;height:70px;padding:0;overflow:hidden}
+.vw-streifen img{width:100%;height:100%;object-fit:contain;background:#dfe2e7}
+
+/* Geräte-Zentrale ruhiger: lange Beschreibungen erst beim Überfahren */
+#wzProjekte .karte{overflow-wrap:anywhere}
+#wzProjekte p.muted{display:none}
+#wzProjekte .karte:hover p.muted{display:block}
+#wzProjekte{align-items:start}
+
+#tab-drucker1:not([hidden]),#tab-drucker2:not([hidden]){display:flex;flex-direction:column}
+#tab-drucker1 .strom,#tab-drucker2 .strom{padding:6px 10px;align-items:center}
+#tab-drucker1 .drucker-web,#tab-drucker2 .drucker-web{flex:1;min-height:0}
+
+.d3-mark{position:absolute;top:8px;left:8px;width:18px;height:18px;z-index:2;cursor:pointer}
+#d3Mehr{padding:4px 0;gap:8px}
+body.d3-zeilen .d3-mark{top:14px}
+.mehr{padding:4px 0;gap:8px}
+.mehr[hidden],#d3Mehr[hidden]{display:none}
+table .proj-mark{position:static;margin-right:8px;vertical-align:middle}
+div.proj[hidden],table[hidden]{display:none!important}
+
+.foto{display:none}
+body.pd-raster table:has(#pdRows),body.pd-raster table:has(#pdRows) tbody{display:block}body.pd-raster table:has(#pdRows) thead{display:none}
+body.pd-raster #pdRows{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+body.pd-raster #pdRows tr{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:4px}
+body.pd-raster #pdRows td{display:block;border:0;padding:0;width:auto;height:auto}body.pd-raster #pdRows td:empty{display:none}
+body.pd-raster #pdRows td:has(.foto){order:-1;width:100%}body.pd-raster #pdRows td.hint{width:100%}
+body.pd-raster #pdRows .foto{display:block;float:none;width:100%;height:auto;margin-right:0;aspect-ratio:1;object-fit:contain;background:#fff1;border-radius:3px;margin-bottom:6px}
+body.gr-raster table:has(#grRows),body.gr-raster table:has(#grRows) tbody{display:block}body.gr-raster table:has(#grRows) thead{display:none}
+body.gr-raster #grRows{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+body.gr-raster #grRows tr{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:4px}
+body.gr-raster #grRows td{display:block;border:0;padding:0;width:auto;height:auto}body.gr-raster #grRows td:empty{display:none}
+body.gr-raster #grRows td:has(.foto){order:-1;width:100%}body.gr-raster #grRows td.hint{width:100%}
+body.gr-raster #grRows .foto{display:block;float:none;width:100%;height:auto;margin-right:0;aspect-ratio:1;object-fit:contain;background:#fff1;border-radius:3px;margin-bottom:6px}
+.d3-stern{position:absolute;top:6px;right:44px;padding:4px 8px;opacity:.75}
+.d3-stern.an{color:#ffc83d;opacity:1}
+body.d3-zeilen .d3-stern{top:8px;right:52px}body.d3-zeilen .d3-text{padding-right:96px}
+dialog.d3-ansicht{max-width:95vw}dialog.d3-ansicht canvas{display:block;max-width:100%;touch-action:none;cursor:grab;background:#1b1d22;border-radius:4px;margin-top:8px}
+dialog.d3-ansicht .row{justify-content:space-between;gap:12px}
+dialog.d3-doppelt{max-width:80vw;max-height:85vh;overflow:auto}dialog.d3-doppelt label{display:block;font-size:13px}
+
+/* Reiter Projekte */
+#vhRoot{display:flex;gap:14px;align-items:flex-start}
+#vhListe{flex:0 0 220px;display:flex;flex-direction:column;gap:4px}
+#vhListe button{text-align:left}
+#vhListe button.aktiv{border-color:var(--accent)}
+#vhInhalt{flex:1;min-width:0}
+.vh-teil{border:1px solid var(--line,#444);border-radius:4px;padding:10px;margin-bottom:10px}
+.vh-fertig{opacity:.5}
+.vh-treffer{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
+.vh-karte{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line,#444);border-radius:4px;padding:6px;overflow-wrap:anywhere}
+.vh-karte img,.vh-karte .vh-leer{width:100%;aspect-ratio:4/3;object-fit:cover;background:rgba(128,128,128,.15);display:block}
+.vh-karte button{margin-top:auto}
+#vhRahmen{width:100%;height:calc(100vh - 210px);min-height:420px;border:1px solid var(--line,#444);border-radius:4px;background:#fff;margin:6px 0 10px}
+.vh-gruppe{margin-top:8px}.vh-dateien{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.vh-block{border:1px solid var(--line,#444);border-radius:4px;padding:8px 10px;margin-bottom:10px}.vh-block>summary{cursor:pointer}
+.vh-mappe{flex-wrap:wrap;margin-bottom:6px}.vh-mappe button.active{border-color:var(--accent);color:var(--accent)}
+
+.vh-stand{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}.vh-stand progress{width:220px;height:10px}
+.vh-zeile{border:1px solid var(--line,#444);border-radius:6px;margin-bottom:6px;max-width:1100px}.vh-zeile.auf{max-width:none;border-color:var(--accent)}
+.vh-kopf{display:flex;gap:12px;align-items:center;padding:8px 10px}
+.vh-bild{width:56px;height:42px;border-radius:4px;background:rgba(128,128,128,.15);overflow:hidden;flex:none;cursor:pointer}.vh-bild img{width:100%;height:100%;object-fit:cover}
+.vh-name{flex:1;min-width:0;display:flex;flex-direction:column;cursor:pointer}
+.vh-zeile.vh-fertig .vh-kopf{opacity:.55}.vh-zeile.vh-fertig{opacity:1}
+.vh-marke{font-size:12px;border:1px solid var(--line,#555);border-radius:10px;padding:2px 9px;white-space:nowrap}.vh-marke.ok{color:#4ade80;border-color:#4ade80}
+.vh-detail{padding:0 10px 10px}.vh-rechts{margin-left:auto;display:flex;gap:6px}.vh-fehler{color:#f87171}
+.vh-karte .vh-leer{display:flex;align-items:center;justify-content:center;color:#888;font-size:12px}
+.vh-karte .vh-x{align-self:flex-end;margin:0;padding:1px 8px;font-size:12px}.vh-karte button.vh-x{margin-top:0}
+.br-fav{flex-wrap:wrap}.br-zeile{border-bottom:1px solid var(--line,#444);padding:4px 0}.br-zeile b{flex:1;min-width:200px}
+#brSeite{border:1px solid var(--line,#444);margin-top:8px;min-height:120px;display:flex;align-items:center;justify-content:center}
+
+/* Teileliste und Druckteile als Bildkacheln wie im STL-Reiter */
+.vh-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-bottom:10px}
+.vh-raster .vh-zeile{position:relative;margin:0;max-width:none;border-radius:3px}
+.vh-raster .vh-zeile.auf{grid-column:1/-1}
+.vh-raster .vh-kopf{flex-direction:column;align-items:stretch;gap:6px}
+.vh-raster .vh-bild{display:block;width:100%;height:auto;aspect-ratio:1;background:#e4e5e7}
+.vh-raster .vh-bild img{width:100%;height:100%;object-fit:contain;background:#fff}
+.vh-raster .vh-bild img:not([src]){visibility:hidden}
+.vh-raster .vh-zeile.auf .vh-kopf{max-width:260px}
+.vh-raster .vh-kopf input[type=checkbox]{position:absolute;left:14px;top:14px;width:18px;height:18px;z-index:1}
+.vh-raster .vh-kopf [data-a=weg]{position:absolute;right:14px;top:14px;z-index:1}
+.vh-raster .vh-name{flex:none}
+.vh-raster .vh-modell{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;text-align:left;overflow-wrap:anywhere}
+
+/* Knöpfe in der Auswahl rechts: Abstand, damit sich die Zeilen nicht berühren */
+#inspektor p:has(> button){display:flex;flex-wrap:wrap;gap:8px}
+#iWahl .d3-orca{gap:8px}
+
+.vh-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;max-width:900px}
+.vh-box label{display:flex;flex-direction:column;gap:3px}
+.vh-box .reihe,.vh-box p,.vh-box label:first-child{grid-column:1/-1}
+.vh-box select{max-width:100%}
+/* Projekte: lange Seiten (Druckteile, Vorschläge) müssen scrollen */
+#tab-vorhaben{overflow-y:auto}
+#vhRoot{flex:none}
+
+/* Jeder Reiter, die Seitenleiste und die rechte Spalte scrollen; Balken gut sichtbar und greifbar */
+section.tab{overflow-y:auto}
+nav.tabs,main>aside{overflow-y:auto;min-height:0}
+*{scrollbar-width:auto!important;scrollbar-color:auto!important}
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:var(--raise,#222)}
+::-webkit-scrollbar-thumb{background:#6b7280;border-radius:7px;border:3px solid var(--raise,#222);min-height:40px}
+::-webkit-scrollbar-thumb:hover{background:#9ca3af}
+
+/* Generatoren: Ordnerkachel mit vier Bildern */
+.gen-vier{display:grid!important;grid-template-columns:1fr 1fr;gap:4px}
+.gen-vier img{width:100%;height:100%;object-fit:cover;min-height:0;aspect-ratio:1}
+#genSuche{width:100%;max-width:520px}
+
+#tab-generatoren .gewaehlt{outline:2px solid var(--accent,#3b82f6)}
+#iGen img.bild{width:100%;border-radius:6px}
+#iGen button{width:100%}
+
+/* Fotos füllen ihr Feld ganz (beschnitten), gerenderte Teile bleiben vollständig sichtbar */
+.d3-karte img.d3-bild.echtfoto,.d3-mosaik img.echtfoto,.proj-karte img.d3-bild.echtfoto,#inspektor img.bild.echtfoto{object-fit:cover}
+
+/* Browser füllt das ganze Fenster; zurück mit Backspace oder dem Knopf */
+body.browser-voll{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body.browser-voll>header,body.browser-voll>#baum,body.browser-voll>footer,body.browser-voll main>aside{display:none}
+body.browser-voll main{grid-area:1/1;grid-template-columns:minmax(0,1fr)}
+#brZurueck{display:none}body.browser-voll #brZurueck{display:inline-block}

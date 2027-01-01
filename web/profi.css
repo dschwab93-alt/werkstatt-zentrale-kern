@@ -1,0 +1,171 @@
+/* Feinschliff: lädt zuletzt. Nur Aussehen, keine Funktion. */
+:root{--bg:#17181b;--panel:#1e2023;--raise:#26292e;--line:#2c2f35;--line2:#3a3e46}
+body{grid-template-columns:224px minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) 24px;font-size:12.5px;-webkit-font-smoothing:antialiased}
+
+/* Kopfzeile und Seitenleiste */
+header h1{font-size:13px;letter-spacing:.01em}
+#ort{font-size:14px;font-weight:600;padding-left:4px}
+.kopfleiste button{min-height:28px}
+.kopfleiste #btnConnect{background:var(--raise);border-color:var(--line2);color:var(--text);font-weight:500}
+#baum{padding:4px 8px 12px}
+#baum h6,nav.tabs h6{padding:14px 8px 5px}
+nav.tabs button,#baum .zweig{min-height:30px;padding:0 8px;border:0;border-radius:4px;margin-bottom:1px}
+nav.tabs button.active{background:var(--active);box-shadow:inset 2px 0 0 var(--accent)}
+nav.tabs button .i{width:16px;height:16px;color:#8d95a1}
+nav.tabs button.active .i{color:var(--accent)}
+
+/* Schaltflächen in Listen und Karten: ruhig, Rahmen erst beim Überfahren */
+td button:not(.primary),#smRows button,.d3-text button,.d3-pfad button,#wzProjekte button,#beListe button{background:transparent;border-color:transparent;color:#b9c0ca}
+td button:not(.primary):hover:not(:disabled),#smRows button:hover:not(:disabled),.d3-text button:hover,.d3-pfad button:hover,#wzProjekte button:hover,#beListe button:hover{background:var(--raise);border-color:var(--line2);color:#fff}
+.toolbar{min-height:42px;padding:6px 12px}
+.toolbar input,.toolbar select,.toolbar button{min-height:28px}
+.toolbar.sub{min-height:36px;padding-block:4px;background:var(--bg)}
+th{height:28px;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em;border-bottom-color:var(--line2)}
+td{height:34px}
+
+/* Karten */
+.karte{border-radius:6px;padding:14px}
+body.sm-raster #smRows{gap:10px;padding:10px}
+body.sm-raster #smRows tr{border-radius:6px;padding:12px 12px 8px}
+body.sm-raster #smRows tr:hover{border-color:var(--line2)}
+body.sm-raster #smRows td.actions{border-top:1px solid var(--line);padding-top:6px;margin-top:8px;gap:2px}
+
+/* Etiketten als Layoutprogramm: Vorlagen links, Seite in der Mitte, Verlauf rechts */
+#tab-etiketten{padding:0;overflow:hidden}
+.eti{grid-template-columns:200px minmax(0,1fr) 240px;gap:0;height:100%;align-items:stretch}
+.eti-vorlagen{background:var(--panel);border-right:1px solid var(--line);padding:10px 8px;gap:2px;overflow:auto}
+.eti-vorlagen::before{content:"VORLAGEN";font-size:10px;font-weight:600;letter-spacing:.09em;color:#666d77;padding:2px 8px 8px}
+.eti-vorlagen button{border:0;background:transparent}.eti-vorlagen button.an{background:var(--active);box-shadow:inset 2px 0 0 var(--accent)}
+.eti-haupt{overflow:auto;padding:16px 24px;gap:10px;align-items:center}
+.eti-haupt>*{width:100%;max-width:760px;flex:none}
+.eti-buehne{align-items:center;min-height:320px;background:#111214 radial-gradient(#2a2d33 1px,transparent 1px) 0 0/16px 16px}
+#etiBild{max-width:520px;box-shadow:0 8px 30px #000a}
+#etiText{min-height:84px}
+.eti-leiste{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 8px;gap:8px}
+#etiSymbole button{background:transparent;border-color:transparent;min-width:30px}
+#etiSymbole button:hover{border-color:var(--line2);background:var(--raise)}
+#etiDruck{max-width:260px;align-self:flex-end;min-height:34px}
+.eti-haupt>#etiDruck{margin-inline:auto}
+.eti-verlauf{background:var(--panel);border-left:1px solid var(--line);padding:12px;overflow:auto}
+
+/* Geräte-Zentrale: kompakte Starter und Geräteliste */
+#tab-werkzeuge .scroll{padding:16px 20px;align-items:stretch}
+#tab-werkzeuge .page>*{width:100%;max-width:1100px;margin-inline:auto;flex:none}
+#wzKacheln{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+#wzKacheln .kachel{display:grid;grid-template-columns:36px 1fr;column-gap:10px;row-gap:0;align-items:center;padding:10px 12px;border-radius:6px}
+#wzKacheln .kachel span{grid-row:1/3;display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:var(--raise)}
+#wzKacheln .kachel span .i{width:18px;height:18px}
+#wzProjekte{display:block;border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
+#wzProjekte .karte{display:grid;grid-template-columns:minmax(170px,1fr) minmax(200px,1.2fr) auto;align-items:center;column-gap:14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 14px}
+#wzProjekte .karte:last-child{border-bottom:0}
+#wzProjekte .karte:hover{background:var(--hover)}
+#wzProjekte h3{margin:0;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--text)}
+#wzProjekte p{margin:0}
+#wzProjekte p.muted{display:none!important}
+#wzProjekte .reihe{margin:0;justify-content:flex-end;flex-wrap:nowrap}
+
+/* Einstellungen, Bestellen, Drucker */
+.settings{max-width:720px;width:100%;margin:0 auto;padding:20px}
+.settings fieldset{padding:10px 16px 12px}
+#tab-bestellen{padding:16px 20px}
+#tab-bestellen>*{max-width:1100px;width:100%;margin-inline:auto}
+#drKarten{max-width:1300px;margin-inline:auto;width:100%}
+
+/* 3D-Ablagefläche dezent */
+.d3-zone{border-style:solid;border-color:var(--line);background:var(--panel)}
+.d3-zone:hover,.d3-zone.ueber{border-color:var(--accent)}
+
+/* Spulenkarten: Aktionen in einer Zeile */
+body.sm-raster #smRows{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+body.sm-raster #smRows td.actions{flex-wrap:nowrap}
+body.sm-raster #smRows td.actions button{padding:2px 6px}
+
+/* Assistent: Gesprächsfenster, Eingabe unten */
+#tab-frag .frag{display:flex;flex-direction:column;align-items:center;padding:20px 24px;overflow:hidden}
+#tab-frag .frag>*{width:100%;max-width:760px}
+#tab-frag #fragVerlauf{flex:1;overflow:auto;min-height:0}
+#tab-frag .frag>.row{flex:none;flex-wrap:nowrap;margin:12px 0 0;padding:8px;background:var(--panel);border:1px solid var(--line2);border-radius:8px}
+#tab-frag .frag>.row input{border:0;background:transparent;font-size:13.5px}
+
+/* Bestellen als Liste */
+#beListe div:has(>.karte){display:block!important}
+#beListe .karte{display:flex;align-items:center;gap:14px;max-width:none;margin:0;border-radius:0;padding:6px 14px;border-bottom:0}
+#beListe .karte:last-child{border-bottom:1px solid var(--line)}
+#beListe .karte h3{flex:1;margin:0;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--text)}
+#beListe .karte p,#beListe .karte .reihe{margin:0}
+
+/* Dezente Farbakzente: jeder Bereich hat seine Farbe (nur Icons und aktive Markierung) */
+nav.tabs [data-tab=frag]{--f:#b58cff}
+nav.tabs [data-tab=partdb],nav.tabs [data-tab=grocy],nav.tabs [data-tab=spoolman],nav.tabs [data-tab=bestellen]{--f:#45c08a}
+nav.tabs [data-tab=dateien],nav.tabs [data-tab=cad],nav.tabs [data-tab=drucker],nav.tabs [data-tab=dateien]+button:not([data-tab]){--f:#ff9d4d}
+nav.tabs [data-tab=etiketten]{--f:#4cc3e0}
+nav.tabs [data-tab=werkzeuge],nav.tabs [data-tab=settings]{--f:#8ea2c8}
+nav.tabs button .i,nav.tabs button.active .i{color:var(--f,var(--accent))}
+nav.tabs button.active{box-shadow:inset 3px 0 0 var(--f,var(--accent));background:color-mix(in srgb,var(--f,var(--accent)) 16%,var(--panel))}
+#bOrdner .i{color:#e8b45a}
+:root{--bg:#1b1d21;--panel:#23262b;--raise:#2c3036;--line:#343840;--line2:#434852}
+
+/* Fundlisten: STL auf dem PC, CAD, Platinen, Code */
+nav.tabs [data-tab=funde],nav.tabs [data-tab=cad]{--f:#ff9d4d}
+nav.tabs [data-tab=pcb]{--f:#45c08a}
+nav.tabs [data-tab=code]{--f:#6ea8ff}
+#tab-funde{--f:#ff9d4d}#tab-cad{--f:#ff9d4d}#tab-pcb{--f:#45c08a}#tab-code{--f:#6ea8ff}
+:is(#tab-funde,#tab-cad,#tab-pcb,#tab-code) .toolbar{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+:is(#tab-funde,#tab-cad,#tab-pcb,#tab-code) table{border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+:is(#tab-funde,#tab-cad,#tab-pcb,#tab-code) th{background:var(--raise);padding-inline:14px;text-align:left}
+:is(#tab-funde,#tab-cad,#tab-pcb,#tab-code) td{padding:7px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody.proj tr:hover td{background:var(--hover)}
+tbody.proj td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--f) 55%,transparent)}
+tbody.proj tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--f)}
+tbody.proj td:nth-child(2){color:var(--f);white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody.proj td:last-child{white-space:nowrap;color:#8d95a1;width:1%}
+
+/* Auswahl wie bei Spoolman: Orca steht rechts, nicht auf der Karte */
+#d3Liste .d3-karte .d3-orca { display: none !important; }
+#iWahl .d3-orca { margin: 0 0 8px; }
+.i-dateien { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; overflow-wrap: anywhere; }
+.i-dateien li { padding: 3px 6px; }
+.i-dateien li.aktiv { background: var(--active); }
+
+/* Kacheln CAD/Platinen, Drucker-Oberflächen, ESP-Seiten */
+.proj-karte .d3-bild { aspect-ratio: 4/3; object-fit: contain; width: 100%; cursor: pointer; }
+.i-dateien button { background: none; border: 0; padding: 0; text-align: left; color: inherit; cursor: pointer; }
+#tab-drucker1, #tab-drucker2 { height: 100%; min-height: 0; }
+.drucker-web { width: 100%; height: 100%; min-height: calc(100vh - 110px); border: 0; display: block; }
+.esp-yaml { max-height: 60vh; overflow: auto; }
+.proj-bild { position: relative; }
+.proj-bild img:not([src]) { visibility: hidden; }
+.proj-bild:has(img:not([src]))::after { content: attr(data-art); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; opacity: .35; }
+
+/* Runde 3: Übersicht */
+/* Seitenleiste kompakt, ESP-Geräte nach ganz unten */
+nav.tabs{display:flex;flex-direction:column}
+nav.tabs>*{flex:none}
+nav.tabs button,#baum .zweig{min-height:26px;margin-bottom:0}
+nav.tabs h6{padding:10px 8px 3px}
+nav.tabs>*{order:0!important;margin-top:0!important}
+/* CAD/Platinen-Kacheln: flach, Format als farbige Marke */
+:is(#tab-cad,#tab-pcb) .d3-raster{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.proj-karte .proj-bild{aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,var(--f) 16%,var(--raise)),var(--raise))}
+.proj-karte .proj-bild::before,.proj-karte .proj-bild::after{color:var(--f);font-size:17px;letter-spacing:.08em}
+.proj-karte img.d3-bild{width:100%;height:100%;object-fit:contain}
+.proj-karte.gewaehlt{border-color:var(--f);box-shadow:0 0 0 1px var(--f)}
+/* ESP-Seite: Kopf und Konfiguration als Blöcke */
+section[id^=tab-esp-] .page{max-width:1100px;margin-inline:auto;width:100%}
+section[id^=tab-esp-] h2{font-size:18px;margin:4px 0}
+section[id^=tab-esp-] h2+.hint+p{background:var(--panel);border:1px solid var(--line);border-left:3px solid #8ea2c8;border-radius:6px;padding:10px 14px;line-height:1.6}
+.esp-yaml{border-radius:8px;border:1px solid var(--line);line-height:1.55}
+nav.tabs [data-tab=drucker1],nav.tabs [data-tab=drucker2]{--f:#ff9d4d}
+
+/* 28.12.2026: kleine Produktbilder auch in der Listenansicht */
+#pdRows .foto,#grRows .foto{display:block;float:left;width:40px;height:40px;object-fit:cover;margin-right:8px;border-radius:3px;background:#fff1}
+
+/* Laufender Druck: Dateiname in eigener Zeile über die ganze Breite */
+.druckdatei{margin:4px 0 8px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+
+/* Vorschaubild wählen */
+dialog.d3-wahl{width:min(900px,90vw)}
+.d3-wahlfeld{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:60vh;overflow:auto;margin:10px 0}
+.d3-wahlfeld button{display:flex;flex-direction:column;gap:4px;height:auto;padding:6px}
+.d3-wahlfeld img{width:100%;aspect-ratio:1;object-fit:contain;background:#e9ecf1;border-radius:3px}
+.d3-eigen{cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:6px 12px}
