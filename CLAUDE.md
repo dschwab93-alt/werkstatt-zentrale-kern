@@ -36,7 +36,7 @@ Bei mehr oder weniger als zwei Druckern: die Druckerliste möglichst aus `config
 Die Reihenfolge der Skripte in `web/index.html` nicht ändern.
 
 ## Home Assistant (ist eingebaut, der Nutzer trägt nur sein eigenes ein)
-- `haus.py` + `web/js/haus.js`: Reiter Home Assistant, Steuerung. Räume und Geräte kommen automatisch aus seinem Home Assistant.
+- Der Reiter Home Assistant zeigt seine echte HA-Oberfläche (WebView2) unter der eingetragenen Adresse.
 - Adresse und Long-Lived-Token in der App unter Einstellungen oder in `config.json` (`ha`); den Token tippt der Nutzer selbst.
 - Seine Entitäten erfragen und ersetzen: Drucker-Schalter in `server.py` (`switch.drucker1_gesamt`,
   `switch.drucker2_steckdose`), Energiezähler in `druckkosten.py` (`sensor.drucker1_energie`, `sensor.drucker2_energie`).

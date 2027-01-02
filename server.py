@@ -17,7 +17,6 @@ import druckkosten
 import esphome
 import etikettki
 import haabgleich
-import haus
 import merkmale
 import assistent
 import bearbeiten
@@ -363,20 +362,6 @@ class Handler(SimpleHTTPRequestHandler):
                         CFG.setdefault(s, {})[k] = v.strip() if isinstance(v, str) else v
                 CONFIG_FILE.write_text(json.dumps(CFG, indent=2, ensure_ascii=False), encoding="utf-8")
                 return self.send_json(200, {"ok": True})
-            if p == "/api/haus":
-                ha = CFG["ha"]
-                if not ha.get("url") or not ha.get("token"):
-                    raise HttpError(412, "Home Assistant: Adresse und Token unter Einstellungen eintragen")
-                if method == "POST":
-                    if self.headers.get("Origin") != URL.rstrip("/") or self.headers.get("Host") != f"127.0.0.1:{PORT}":
-                        raise HttpError(403, "nicht erlaubt")
-                    d = json.loads(self.body())
-                try:
-                    if method == "POST":
-                        return self.send_json(200, haus.schalte(ha["url"], ha["token"], d["id"], d["dienst"], d.get("daten")))
-                    return self.send_json(200, haus.stand(ha["url"], ha["token"]))
-                except (OSError, ValueError) as e:
-                    raise HttpError(502, {"error": f"Home Assistant: {e}"})
             if p == "/api/drucker/strom":
                 # Nur EINschalten (die Skripte aus Home Assistant); ausgeschaltet wird nie, wegen laufender Drucke.
                 if method == "POST":
@@ -634,6 +619,10 @@ class Handler(SimpleHTTPRequestHandler):
                 rahmen = d.get("rahmen")
                 if rahmen:
                     rahmen = [float(v) for v in rahmen]
+                if d.get("wer") == "ha":  # Adresse aus den Einstellungen, gilt ab dem Öffnen des Reiters
+                    if not CFG["ha"].get("url"):
+                        raise HttpError(412, "Home Assistant: Adresse unter Einstellungen eintragen")
+                    browser.HA = CFG["ha"]["url"].rstrip("/")
                 return self.send_json(200, browser.einbetten(
                     FENSTER[0] if FENSTER else None, lambda: CFG["anthropic"]["key"], str(LOKAL / "profil-browser"),
                     adresse, str(d.get("aktion") or ""), rahmen,

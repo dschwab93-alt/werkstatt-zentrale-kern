@@ -35,7 +35,7 @@
   new MutationObserver(ordne).observe(document.querySelector("nav.tabs"), { subtree: true, attributeFilter: ["class"] });
 
   function zeichne() {
-    const drucke = reiter() === "drucker" ? [] : Object.entries(drucker).filter(([, d]) => laeuft(d));
+    const drucke = ["drucker", "ha"].includes(reiter()) ? [] : Object.entries(drucker).filter(([, d]) => laeuft(d));
     nurNeu($("iDrucker"), drucke.map(([n, d]) => `<div class="geraet" data-reiter="drucker" data-drucker="${esc(n)}">
       <div>${punkt(true)} <b>${esc(n)}</b> <span class="muted">${esc(zustand(d))}</span></div>
       <div class="druckdatei">${esc(d.datei ?? "")}</div>
