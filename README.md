@@ -116,4 +116,4 @@ Mach ein Bildschirmfoto, gib es Claude und schreib dazu, was du erwartet hast.
 
 ## 💬 Fragen?
 
-Schreib mich gern an: auf GitHub unter [Issues](https://github.com/dschwab93-alt/werkstatt-zentrale-kern/issues) (kostenloses GitHub-Konto nötig). Ich antworte, wenn ich Zeit habe, versprechen kann ich nichts. Viel Spaß beim Bauen!
+Schreib mich gern an: auf der GitHub-Seite dieses Projekts unter [Issues](../../issues) (kostenloses GitHub-Konto nötig). Ich antworte, wenn ich Zeit habe, versprechen kann ich nichts. Viel Spaß beim Bauen!
