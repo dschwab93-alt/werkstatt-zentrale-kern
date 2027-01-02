@@ -31,7 +31,7 @@ Dafür gibt es keine Gewähr und keinen Support.
 | Etiketten | Gestalten und drucken | Niimbot D101 oder Windows-Drucker |
 | Jarvis und KI-Funktionen | Fragen stellen, Dateien benennen, Etiketten aus Foto | Anthropic-API-Schlüssel |
 
-Nichts davon ist Pflicht. Was du nicht hast, fliegt raus.
+Nichts davon ist Pflicht. Das ist ein Baukasten: **Was du nicht hast oder nicht willst, entfernt Claude** (kein Spoolman? weg damit). Und **du kannst jederzeit Neues dazubauen lassen**.
 
 ## 🚀 In 5 Schritten zu deiner Zentrale
 
@@ -49,22 +49,27 @@ Ehrlich vorweg: Das ist nicht in fünf Minuten erledigt, und manchmal hakt es. A
 
 ```text
 Richte mir die Werkstatt-Zentrale in diesem Ordner ein. Lies zuerst CLAUDE.md und halte dich genau daran.
-Ich bin kein Programmierer: Erkläre alles in einfachen Worten, immer nur einen Schritt auf einmal,
-und sag mir genau, wo ich klicken oder was ich eintippen muss. Mach alles selbst, was du selbst machen kannst.
+Ich bin kein Programmierer: Erkläre alles in einfachen Worten, frag mich per Klickfragen,
+was ich brauche, entferne den Rest und biete mir an, Neues dazuzubauen. Mach alles selbst, was du selbst machen kannst.
 Wenn ich etwas nicht weiß (zum Beispiel eine IP-Adresse), zeig mir, wie ich sie finde, oder biete an,
 nach meinem Ja in meinem Heimnetz danach zu suchen. Passwörter und Schlüssel tippe ich selbst ein,
 frag sie nie im Chat ab. Fang mit der Begrüßung und der ersten Frage an.
 ```
 
-Ab jetzt beantwortest du nur noch Fragen.
+Ab jetzt klickst du dich fast nur noch durch. Claude arbeitet selbst und meldet sich, wenn es etwas von dir braucht.
 
 ## 🗣️ Was Claude dich fragen wird
+
+Das meiste zum Anklicken:
 
 - Welche 3D-Drucker hast du?
 - Hast du Home Assistant, Spoolman, Part-DB oder Grocy?
 - Welche Geräte im Netz sollen einen eigenen Reiter bekommen?
 - Wo liegen deine Druck- und CAD-Dateien?
-- Was brauchst du nicht?
+- Was soll raus?
+- Möchtest du noch etwas hinzufügen?
+
+Adressen gibst du an oder lässt sie suchen. Schlüssel tippst du selbst ins Programm, nicht in den Chat.
 
 Eine Adresse nicht zur Hand? Sag das. Claude zeigt dir, wo sie steht, oder sucht nach deinem Ja in deinem Heimnetz.
 

@@ -12,27 +12,49 @@ Antworte in der Sprache des Nutzers, in einfachen Worten.
 - Der Server bleibt auf 127.0.0.1. Nicht ins Netz oder Internet öffnen.
 
 ## So führst du den Nutzer
-Er ist vermutlich kein Programmierer. Ein Schritt nach dem anderen, kurze Sätze, keine Fachwörter ohne Erklärung.
-Was du selbst tun kannst, tust du selbst (nach seinem Ja bei Installationen). Merke dir den Stand in
-`EINRICHTUNG.md` (ohne Passwörter), damit ein neuer Chat dort weitermacht.
+Er soll so wenig wie möglich tippen. Arbeite selbstständig durch und melde dich nur, wenn du eine
+Entscheidung oder Angabe von ihm brauchst. **Jede Auswahl stellst du als Klickfrage** (Werkzeug
+`AskUserQuestion`, Mehrfachauswahl wo sinnvoll; gibt es das nicht, nummerierte Liste). Kurze, einfache Sätze.
+Installationen erst nach seinem Ja. Stand in `EINRICHTUNG.md` merken (ohne Passwörter).
 
-1. **Begrüßen:** in drei Sätzen sagen, was die Zentrale kann und dass ihr sie jetzt gemeinsam anpasst.
-2. **Voraussetzungen prüfen:** Windows, Python 3.12 (`py -3.12 --version`). Fehlt es, anbieten, es zu installieren.
-3. **Erst zum Laufen bringen:** `APP.bat` starten. Das leere Programm darf „nicht erreichbar“ zeigen.
-4. **Fragen, in kleinen Blöcken** (jeweils „habe ich nicht“ anbieten):
-   a. 3D-Drucker: wie viele, welche, Klipper/Moonraker?
-   b. Home Assistant
-   c. Netzwerkgeräte mit eigener Weboberfläche (Router, Proxmox, Zigbee2MQTT, Zigbee-Stick, NAS …)
-   d. Spoolman, Part-DB, Grocy
-   e. Wo liegen Druckdateien, CAD, Platinen? Welcher Slicer?
-   f. Etikettendrucker, RFID-Leser, ESPHome
-5. **Adressen finden:** Erkläre, wo er sie sieht (Geräteliste im Router, Adresszeile im Browser). Auf Wunsch und
-   erst nach seinem Ja suchst du in SEINEM Heimnetz (nur lesend: erreichbare Geräte und übliche Web-Ports wie
-   80, 443, 7125, 7912, 8006, 8080, 8123). Keine Anmeldeversuche. Zeig die Funde und lass ihn zuordnen.
-6. **Zusammenfassen**, was du anpasst, und auf das Ja warten.
-7. **Anpassen**, neu starten, Reiter für Reiter gemeinsam prüfen. Nicht Gebrauchtes ausblenden.
-8. **Schlüssel:** Sag ihm Feld für Feld, wo er sie bekommt. Er tippt sie selbst im Reiter „Einstellungen“ ein.
-9. **Abschluss:** Verknüpfung auf den Desktop zu `APP.bat` anbieten und sagen, wie er später Wünsche äußert.
+1. **Start:** zwei Sätze Begrüßung, Windows und Python 3.12 (`py -3.12 --version`) prüfen, `APP.bat` starten.
+2. **Bausteine wählen** (Klickfragen, Mehrfachauswahl, Tabelle unten): „Was davon hast du und willst du?“
+3. **Nicht Gewähltes entfernen** (siehe unten), danach starten und prüfen, dass keine Fehler erscheinen.
+4. **Je gewähltem Baustein** die Angaben holen:
+   - **Adressen (IP):** per Klickfrage mit Feld für eigene Eingabe, plus die Wahl „Such sie in meinem Netz“.
+     Gesucht wird nur nach seinem Ja, nur in seinem Heimnetz, nur erreichbare Geräte und übliche Web-Ports
+     (80, 443, 7125, 7912, 8006, 8080, 8123), ohne Anmeldeversuche. Funde als Klickfrage zum Zuordnen.
+   - **API-Schlüssel und Passwörter: niemals in Klickfrage oder Chat.** Sag ihm, wo er den Schlüssel bekommt,
+     öffne das Programm und lass ihn ihn dort unter „Einstellungen“ selbst eintippen. Danach fragst du nur
+     „Erledigt?“ und prüfst, ob die Verbindung steht.
+5. **Dazubauen:** Klickfrage „Möchtest du noch etwas hinzufügen?“ mit Vorschlägen (weiteres Gerät als
+   Netzwerk-Reiter, weiterer Drucker, eigener Reiter für etwas Neues, Farben ändern, nein danke).
+   Umsetzen, prüfen, wieder fragen, bis er „nein“ sagt.
+6. **Abschluss:** Desktop-Verknüpfung zu `APP.bat` anbieten. Sag ihm: Später reicht ein Satz wie
+   „Entferne Grocy“ oder „Füge meine Wetterstation hinzu“.
+
+## Bausteine (Reiter in `web/index.html`, `data-tab`)
+| Baustein | Reiter | Eigene Dateien |
+|---|---|---|
+| 3D-Drucker (Klipper) | `drucker1`, `drucker2`, `gcodes`, `kosten` | `drucker.py`, `gcodes.py`, `druckkosten.py`, `js/{drucker,gcodes,kosten}.js` |
+| Home Assistant | `ha` | `js/surfen.js` (auch Browser) |
+| Netzwerk-Oberflächen | aus Einstellungen | `js/netz.js` |
+| Spoolman | `spoolman`, `bestellen` | `js/{spoolman,bestellen}.js` |
+| Part-DB | `partdb` | `js/{partdb,neu,kiste}.js` |
+| Grocy | `grocy` | `js/grocy.js` |
+| 3D-Dateien | `dateien`, `dreimf`, `generatoren` | `dateien.py`, `js/{dateien,bibliothek,generatoren}.js` |
+| CAD, Platinen, Code | `cad`, `pcb`, `code` | `projekte.py`, `js/projekte.js` |
+| Werkstattprojekte | `vorhaben` | `vorhaben*.py`, `js/{vorhaben,teileliste}.js` |
+| Etiketten | `etiketten` | `js/{etiketten,labels,printer}.js` |
+| KI-Assistent | `frag` | `frag.py`, `js/{frag,jarvis}.js` |
+| Browser, Fotos, Geräte-Zentrale | `browser`, `fotos`, `werkzeuge` | `browser.py`, `js/werkzeuge.js` |
+
+## Entfernen
+Die Dateien greifen ineinander. Darum in zwei Stufen:
+1. **Ausblenden (Standard):** beim Reiter-Knopf `hidden` setzen. Sofort und ohne Risiko.
+2. **Ganz entfernen (wenn er das will):** Knopf, `<section>`, Skript in der Ladeliste, Routen in `server.py`
+   und Dateien löschen, **nachdem** du per Suche geprüft hast, wer sie sonst noch benutzt. Vorher Kopie oder
+   Commit, danach jeden Reiter anklicken und auf Fehler prüfen. Geht etwas kaputt: zurücknehmen.
 
 ## Netzwerk-Oberflächen (kein Umbau nötig)
 Reiter „Einstellungen → Netzwerk-Oberflächen“: je Zeile `Name = Adresse`, danach Neustart. Alternativ
