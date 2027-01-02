@@ -14,7 +14,7 @@
 | Spoolman, Bestellen | Filamentspulen verwalten, Nachbestell-Knöpfe | Spoolman-Server |
 | Part-DB | Elektronik-Bauteile suchen und buchen | Part-DB-Server und API-Token |
 | Grocy | Vorräte und Einkaufsliste | Grocy-Server und API-Schlüssel |
-| Home Assistant | Dein Home Assistant, Drucker ein- und ausschalten | Home Assistant und Token |
+| Home Assistant | Eigene Steuerung nach Räumen (Licht, Schalter, Rollläden, Heizung, Medien, Szenen, Anzeigen, Favoriten) und die normale Oberfläche | Home Assistant und Token |
 | STL, 3MF, CAD, Platinen, Code, Projekte | Dateien finden, mit Vorschau sortieren, Projekte planen | Ordner auf deinem PC |
 | Etiketten | Etiketten gestalten und drucken | Niimbot D101 oder Windows-Drucker |
 | Jarvis und KI-Funktionen | Fragen stellen, Dateien benennen, Etiketten aus Foto | Anthropic-API-Schlüssel |

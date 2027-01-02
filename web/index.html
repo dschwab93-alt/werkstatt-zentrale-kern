@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="zentrale.css">
 <link rel="stylesheet" href="profi.css">
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="haus.css">
 </head>
 <body>
 <header>
@@ -91,7 +92,17 @@
     <section class="tab panel" id="tab-funde" hidden></section>
     <section class="tab panel" id="tab-browser" hidden></section>
     <section class="tab panel" id="tab-editor" hidden><iframe id="editorFrame" title="3D-Editor (SketchForge)" allow="clipboard-read; clipboard-write" style="width:100%;height:calc(100vh - 78px);border:0"></iframe></section>
-    <section class="tab panel" id="tab-ha" hidden><div id="haSeite"><p class="muted">Home Assistant wird geladen … (nur im Programmfenster der Zentrale)</p></div></section>
+    <section class="tab panel" id="tab-ha" hidden>
+      <div class="subtabs"><button data-sub="haus">Steuerung</button><button data-sub="web">Oberfläche</button></div>
+      <div data-subpage="haus" class="page">
+        <div class="toolbar">
+          <input id="hausSuche" type="search" placeholder="Gerät suchen…">
+          <span id="hausInfo" class="hint"></span>
+        </div>
+        <div class="haus"><nav id="hausRaeume"></nav><div id="hausListe"></div></div>
+      </div>
+      <div data-subpage="web"><div id="haSeite"><p class="muted">Home Assistant wird geladen … (nur im Programmfenster der Zentrale)</p></div></div>
+    </section>
     <section class="tab panel" id="tab-esphome" hidden><iframe id="espFrame" title="ESPHome Device Builder" allow="serial; clipboard-read; clipboard-write" style="width:100%;height:calc(100vh - 78px);border:0"></iframe></section>
     <section class="tab panel" id="tab-fotos" hidden><h2>Fotos</h2><p>Sortieren, Gesichter und Doppelte macht digiKam lokal auf diesem PC.</p><button id="fotosStart">digiKam öffnen</button></section>
     <section class="tab panel" id="tab-vorhaben" hidden></section>
@@ -331,7 +342,7 @@
 // parallele Abrufe an den lokalen Server brechen unter Windows gelegentlich ab.
 (async () => {
   const files = ["lib/niimbluelib.min.js", "lib/qrcode.js", "lib/JsBarcode.all.min.js",
-    "js/core.js", "js/mehrfach.js", "js/tasten.js", "js/labels.js", "js/printer.js", "js/kacheln.js", "js/partdb.js", "js/grocy.js", "js/spoolman.js", "js/etiketten.js", "js/drucker.js", "js/gcodeview.js", "js/gcodes.js", "js/werkzeuge.js", "js/bestellen.js", "js/surfen.js", "js/teileliste.js", "js/vorhaben.js", "js/dateien.js", "js/main.js", "js/symbole.js", "js/shell.js", "js/inspektor.js", "js/bibliothek.js", "js/neu.js", "js/kiste.js", "js/jarvis.js", "js/projekte.js", "js/geraete.js", "js/generatoren.js", "js/ordnen.js", "js/kosten.js"];
+    "js/core.js", "js/mehrfach.js", "js/tasten.js", "js/labels.js", "js/printer.js", "js/kacheln.js", "js/partdb.js", "js/grocy.js", "js/spoolman.js", "js/etiketten.js", "js/drucker.js", "js/gcodeview.js", "js/gcodes.js", "js/werkzeuge.js", "js/bestellen.js", "js/surfen.js", "js/teileliste.js", "js/vorhaben.js", "js/dateien.js", "js/main.js", "js/symbole.js", "js/shell.js", "js/inspektor.js", "js/bibliothek.js", "js/neu.js", "js/kiste.js", "js/jarvis.js", "js/projekte.js", "js/geraete.js", "js/generatoren.js", "js/ordnen.js", "js/kosten.js", "js/haus.js"];
   const load = (src) => new Promise((ok, fail) => {
     const s = document.createElement("script");
     s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(); };
