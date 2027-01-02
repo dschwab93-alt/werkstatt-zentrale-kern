@@ -1,70 +1,104 @@
 # Werkstatt-Zentrale – der Kern
 
-**Deine ganze Werkstatt in einem Fenster:** 3D-Drucker, Filament, Bauteile, Vorräte, Druckdateien, Etiketten und Home Assistant, als Programm für Windows.
+**Deine ganze Werkstatt in einem Fenster.** 3D-Drucker, Home Assistant, Netzwerkgeräte, Filament, Bauteile, Druckdateien und Etiketten, als Programm für Windows. Du kannst es umbauen, wie es dir Spaß macht, und Claude macht die Arbeit.
 
-> **Wichtig vorab:** Das ist **keine fertige Software**. Sie wurde für eine bestimmte Werkstatt gebaut. Du bekommst den Kern und passt ihn mit dem KI-Helfer **Claude Code** an deine Werkstatt an. Programmieren musst du dafür nicht können.
+➡️ [Sofort loslegen](#-in-5-schritten-zu-deiner-zentrale) · [Als PDF zum Ausdrucken](ANLEITUNG.pdf)
 
-**Das Ganze zum Ausdrucken:** [ANLEITUNG.pdf](ANLEITUNG.pdf)
+## 💡 Die Idee dahinter
 
-## Was kann das?
+Ich habe dieses Programm für mich selbst gebaut, für meine Werkstatt, genau so, wie ich es mir vorstelle. Ich wollte nicht zehn Fenster offen haben, sondern **einen Ort, von dem aus ich alles steuere**. An eine Veröffentlichung hatte ich nie gedacht. Dann haben Leute danach gefragt.
 
-| Reiter | Was er macht | Was du dafür brauchst |
+Deshalb bekommst du hier **keine fertige Software**, sondern den Kern: die Idee, den Aufbau und alles, was ich schon eingebunden habe. Deine Werkstatt ist anders als meine, also machst du daraus **deine** Zentrale.
+
+## 🆓 Was du damit darfst
+
+**Alles.** Benutzen, umbauen, Teile rauswerfen, Neues dazubauen, weitergeben, auch verkaufen. Du musst niemanden fragen und mich nicht nennen ([Lizenz](LICENSE): MIT No Attribution).
+
+Dafür gibt es keine Gewähr und keinen Support.
+
+## 🧰 Was schon drin ist
+
+| Bereich | Was du damit machst | Was du dafür brauchst |
 |---|---|---|
+| Home Assistant | Deine echte Home-Assistant-Seite mit Einstellungen und Updates, Drucker einschalten | Home Assistant |
+| Netzwerk-Oberflächen | Proxmox, Zigbee2MQTT, Router, NAS und andere Weboberflächen als eigene Reiter | Die Adressen |
 | Drucker, G-Codes | Drucker ansehen und steuern, Druckdateien ansehen und starten | Drucker mit Klipper/Moonraker |
-| Spoolman, Bestellen | Filamentspulen verwalten, Nachbestell-Knöpfe | Spoolman-Server |
-| Part-DB | Elektronik-Bauteile suchen und buchen | Part-DB-Server und API-Token |
-| Grocy | Vorräte und Einkaufsliste | Grocy-Server und API-Schlüssel |
-| Home Assistant | Die echte Home-Assistant-Oberfläche in der Zentrale (Einstellungen, Updates, alles), Drucker einschalten | Home Assistant und Token |
-| STL, 3MF, CAD, Platinen, Code, Projekte | Dateien finden, mit Vorschau sortieren, Projekte planen | Ordner auf deinem PC |
-| Netzwerk-Oberflächen | Proxmox, Zigbee2MQTT, Router und andere Weboberflächen als eigene Reiter, direkt in der Zentrale | Adressen in den Einstellungen („Name = Adresse“) |
-| Etiketten | Etiketten gestalten und drucken | Niimbot D101 oder Windows-Drucker |
+| STL, 3MF, CAD, Platinen, Code | Dateien finden, mit Vorschau sortieren | Ordner auf deinem PC |
+| Projekte, Generatoren | Werkstattprojekte mit Teileliste, Box nach Maß | nichts weiter |
+| Spoolman, Bestellen | Filamentspulen verwalten und nachbestellen | Spoolman |
+| Part-DB | Elektronik-Bauteile und Lagerorte | Part-DB |
+| Grocy | Vorräte und Einkaufsliste | Grocy |
+| Etiketten | Gestalten und drucken | Niimbot D101 oder Windows-Drucker |
 | Jarvis und KI-Funktionen | Fragen stellen, Dateien benennen, Etiketten aus Foto | Anthropic-API-Schlüssel |
-| Browser, Generatoren, Kosten | Modelle herunterladen, Box nach Maß, Druckkosten | Kosten erst nach der Anpassung |
 
-Du brauchst **nicht alles**. Was du nicht hast, lässt du von Claude ausblenden.
+Nichts davon ist Pflicht. Was du nicht hast, fliegt raus.
 
-## Wie funktioniert das?
+## 🚀 In 5 Schritten zu deiner Zentrale
 
-Auf deinem PC läuft ein kleiner Dienst, das Programmfenster zeigt ihn an. Er fragt deine Geräte und Dienste in deinem Heimnetz ab und ist nur von deinem PC aus erreichbar. Deine Schlüssel liegen in der Datei `config.json` auf deinem PC.
+Ehrlich vorweg: Das ist nicht in fünf Minuten erledigt, und manchmal hakt es. Aber du musst **nicht programmieren**. Claude führt dich Schritt für Schritt.
 
-## Was du brauchst
+**1. Claude besorgen.** Die [Claude-App für Windows](https://claude.com/download) installieren und anmelden. Für den Bereich „Code“ brauchst du ein bezahltes Abo (z. B. Pro).
 
-- Windows 11
-- [Python 3.12](https://www.python.org/downloads/release/python-31210/) („Windows installer (64-bit)“, kostenlos)
-- [Claude Code](https://claude.com/claude-code) (braucht ein bezahltes Claude-Abo oder einen API-Zugang)
-- Nur für die KI-Funktionen im Programm: einen Anthropic-API-Schlüssel
+**2. Dieses Projekt herunterladen.** Oben auf den grünen Knopf **Code**, dann **Download ZIP**.
 
-## Installation in 6 Schritten
+**3. Entpacken.** Rechtsklick auf die ZIP-Datei → **Alle extrahieren**. Am besten nach `C:\Werkstatt-Zentrale`.
 
-1. **Herunterladen:** oben auf den grünen Knopf **Code** drücken, dann **Download ZIP**. Rechtsklick auf die Datei → **Alle extrahieren**. Nicht aus der ZIP heraus starten.
-2. **Python und Claude Code installieren**, bei Claude Code einmal anmelden.
-3. **`APP.bat` doppelklicken.** Beim ersten Mal dauert es ein paar Minuten. Dann öffnet sich das Programm. Es ist noch leer, Drucker stehen auf „nicht erreichbar“: Das ist richtig.
-4. **Reiter „Einstellungen“:** Adressen und Schlüssel eintragen, dann **Speichern und verbinden**.
+**4. Ordner in Claude öffnen.** In der Claude-App auf **Code**, dann den entpackten Ordner auswählen.
 
-   | Feld | Wo du den Wert findest |
-   |---|---|
-   | Spoolman | Nur die Adresse, kein Schlüssel nötig |
-   | Part-DB | Adresse; API-Token in deinen Benutzereinstellungen unter „API-Tokens“ |
-   | Grocy | Adresse; Zahnrad → „API-Schlüssel verwalten“ |
-   | Home Assistant | Adresse; Profil → Sicherheit → „Langlebige Zugriffstoken“ |
-   | Anthropic-Schlüssel | [console.anthropic.com](https://console.anthropic.com) → „API Keys“. Kostet nach Verbrauch, zusätzlich zum Abo. Ohne ihn geht alles außer den KI-Funktionen |
+**5. Diesen Text reinkopieren** (Knopf oben rechts am Kasten) und Enter drücken:
 
-5. **Anpassen:** Programm mit dem **⏻-Knopf** oben rechts beenden, `START.bat` doppelklicken. Claude fragt dich, was du hast (Drucker, Dienste, Ordner), und baut das Programm passend um.
-6. **Prüfen:** wieder `APP.bat`. Was nicht passt, sagst du Claude, am besten mit Bildschirmfoto.
+```text
+Richte mir die Werkstatt-Zentrale in diesem Ordner ein. Lies zuerst CLAUDE.md und halte dich genau daran.
+Ich bin kein Programmierer: Erkläre alles in einfachen Worten, immer nur einen Schritt auf einmal,
+und sag mir genau, wo ich klicken oder was ich eintippen muss. Mach alles selbst, was du selbst machen kannst.
+Wenn ich etwas nicht weiß (zum Beispiel eine IP-Adresse), zeig mir, wie ich sie finde, oder biete an,
+nach meinem Ja in meinem Heimnetz danach zu suchen. Passwörter und Schlüssel tippe ich selbst ein,
+frag sie nie im Chat ab. Fang mit der Begrüßung und der ersten Frage an.
+```
 
-## Was du selbst noch machen musst
+Ab jetzt beantwortest du nur noch Fragen.
 
-- Deine Drucker, Adressen und Ordner nennen. Im Paket stehen nur Platzhalter wie „Drucker1“.
-- Deine Home-Assistant-Geräte (Steckdosen, Energiezähler) mit Claude zuordnen.
-- Passwörter und Schlüssel selbst eintippen, **nie in den Claude-Chat**.
-- Alles ausprobieren, bevor du dich darauf verlässt.
+## 🗣️ Was Claude dich fragen wird
 
-## Was nicht dabei ist
+- Welche 3D-Drucker hast du?
+- Hast du Home Assistant, Spoolman, Part-DB oder Grocy?
+- Welche Geräte im Netz sollen einen eigenen Reiter bekommen?
+- Wo liegen deine Druck- und CAD-Dateien?
+- Was brauchst du nicht?
 
-Die Reiter 3D-Editor und ESPHome sind ausgeblendet, die Hintergrunddienste abgeschaltet. Die in den Einstellungen erwähnte Handy-App liegt nicht bei. Auf fremden Rechnern und Druckern ist der Kern noch nicht erprobt.
+Eine Adresse nicht zur Hand? Sag das. Claude zeigt dir, wo sie steht, oder sucht nach deinem Ja in deinem Heimnetz.
 
-## Rechtliches
+## 🔑 Wo du die Schlüssel findest
 
-- Mach damit, was du willst, auch verkaufen ([LICENSE](LICENSE), MIT No Attribution). Fremdbibliotheken haben eigene Lizenzen ([FREMDLIZENZEN.md](FREMDLIZENZEN.md)).
-- Ohne Gewähr und ohne Support. Das Programm kann Drucker heizen und bewegen und Geräte schalten, prüfe selbst, was es tut.
-- `config.json` enthält deine Schlüssel. Die Datei nicht weitergeben.
+Du tippst sie selbst im Programm unter **Einstellungen** ein, **nie in den Chat**.
+
+| Für | Wo |
+|---|---|
+| Home Assistant | Dein Profil → Sicherheit → „Langlebige Zugriffstoken“ |
+| Part-DB | Benutzereinstellungen → „API-Tokens“ |
+| Grocy | Zahnrad → „API-Schlüssel verwalten“ |
+| KI-Funktionen | [console.anthropic.com](https://console.anthropic.com) → „API Keys“. Kostet extra nach Verbrauch. Ohne ihn geht alles andere trotzdem |
+
+Spoolman, Drucker und Netzwerk-Oberflächen brauchen hier keinen Schlüssel.
+
+## ✨ Danach: weiterbauen
+
+Schreib Claude einfach, was du willst, zum Beispiel:
+
+- „Ich habe noch einen dritten Drucker.“
+- „Mach mir einen Reiter für meine Wetterstation.“
+- „Der Bereich Grocy soll weg.“
+- „Die Farben sollen blau statt orange sein.“
+
+## ❓ Wenn etwas nicht geht
+
+Mach ein Bildschirmfoto, gib es Claude und schreib dazu, was du erwartet hast.
+
+## ⚠️ Gut zu wissen
+
+- Das Programm kann Drucker heizen und bewegen und Geräte schalten. Prüfe nach dem Einrichten, was es tut.
+- Die Datei `config.json` enthält deine Schlüssel. Nicht weitergeben.
+- Auf fremden Rechnern und Druckern ist der Kern noch nicht erprobt.
+- Nicht dabei: 3D-Editor, die erwähnte Handy-App. ESPHome ist ausgeblendet.
+- Ohne Claude Code geht es auch von Hand: Python 3.12 installieren, `APP.bat` starten, Code selbst anpassen.
+- Fremdbibliotheken haben eigene Lizenzen: [FREMDLIZENZEN.md](FREMDLIZENZEN.md).

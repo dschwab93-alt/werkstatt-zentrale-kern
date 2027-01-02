@@ -139,6 +139,8 @@ def oeffnen(haupt, schluessel, suche="", seite=""):
 # Chromium (WebView2) direkt im Reiter „Browser“ der Zentrale.
 _reiter = {}  # "browser" (nur 3D-Seiten) und "ha" (Home Assistant ohne Browser-Leiste)
 HA = "http://192.0.2.3:8123"
+# Nur diese eigenen Geräte mit selbst ausgestelltem Zertifikat: Warnung überspringen (02.01.2027).
+OHNE_PRUEFUNG = set()  # z. B. {"192.0.2.10:8006"}
 ADRESSEN = {}  # weitere Oberflächen aus den Einstellungen: "g:<Name>" -> Adresse
 # Backspace in der Webseite (außerhalb von Eingabefeldern) führt zurück zur Zentrale.
 ZURUECK_TASTE = """addEventListener("keydown", e => {
@@ -172,7 +174,14 @@ class _Reiter:
         kern.NewWindowRequested += self._neues_fenster
         kern.DownloadStarting += lambda s, a: _download(self, a)
         kern.WebMessageReceived += self._nachricht
+        if self.wer.startswith("g:"):
+            kern.ServerCertificateErrorDetected += self._zertifikat
         kern.AddScriptToExecuteOnDocumentCreatedAsync(ZURUECK_TASTE)
+
+    def _zertifikat(self, sender, args):
+        from Microsoft.Web.WebView2.Core import CoreWebView2ServerCertificateErrorAction as Aktion
+        if urllib.parse.urlsplit(str(args.RequestUri)).netloc in OHNE_PRUEFUNG:
+            args.Action = Aktion.AlwaysAllow
 
     def _nachricht(self, sender, args):
         if "zentrale" in str(args.WebMessageAsJson):

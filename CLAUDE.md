@@ -11,14 +11,35 @@ Antworte in der Sprache des Nutzers, in einfachen Worten.
 - Vor der ersten Änderung eine Kopie des Ordners anlegen (oder `git init` + Commit).
 - Der Server bleibt auf 127.0.0.1. Nicht ins Netz oder Internet öffnen.
 
-## Schritt 1: Nutzer befragen (gesammelt, in einem Block)
-1. 3D-Drucker: wie viele, welche, läuft Klipper/Moonraker, Adressen?
-2. Spoolman, Part-DB, Grocy, Home Assistant: was gibt es, welche Adressen?
-3. Slicer (OrcaSlicer?) und wo liegen STL-/3MF-/G-Code-Dateien?
-4. Etikettendrucker (hier: Niimbot D101), RFID-Leser, ESPHome: vorhanden?
-5. Was davon soll weg?
+## So führst du den Nutzer
+Er ist vermutlich kein Programmierer. Ein Schritt nach dem anderen, kurze Sätze, keine Fachwörter ohne Erklärung.
+Was du selbst tun kannst, tust du selbst (nach seinem Ja bei Installationen). Merke dir den Stand in
+`EINRICHTUNG.md` (ohne Passwörter), damit ein neuer Chat dort weitermacht.
 
-Fasse dann in wenigen Zeilen zusammen, was du anpasst, und warte auf das Ja.
+1. **Begrüßen:** in drei Sätzen sagen, was die Zentrale kann und dass ihr sie jetzt gemeinsam anpasst.
+2. **Voraussetzungen prüfen:** Windows, Python 3.12 (`py -3.12 --version`). Fehlt es, anbieten, es zu installieren.
+3. **Erst zum Laufen bringen:** `APP.bat` starten. Das leere Programm darf „nicht erreichbar“ zeigen.
+4. **Fragen, in kleinen Blöcken** (jeweils „habe ich nicht“ anbieten):
+   a. 3D-Drucker: wie viele, welche, Klipper/Moonraker?
+   b. Home Assistant
+   c. Netzwerkgeräte mit eigener Weboberfläche (Router, Proxmox, Zigbee2MQTT, Zigbee-Stick, NAS …)
+   d. Spoolman, Part-DB, Grocy
+   e. Wo liegen Druckdateien, CAD, Platinen? Welcher Slicer?
+   f. Etikettendrucker, RFID-Leser, ESPHome
+5. **Adressen finden:** Erkläre, wo er sie sieht (Geräteliste im Router, Adresszeile im Browser). Auf Wunsch und
+   erst nach seinem Ja suchst du in SEINEM Heimnetz (nur lesend: erreichbare Geräte und übliche Web-Ports wie
+   80, 443, 7125, 7912, 8006, 8080, 8123). Keine Anmeldeversuche. Zeig die Funde und lass ihn zuordnen.
+6. **Zusammenfassen**, was du anpasst, und auf das Ja warten.
+7. **Anpassen**, neu starten, Reiter für Reiter gemeinsam prüfen. Nicht Gebrauchtes ausblenden.
+8. **Schlüssel:** Sag ihm Feld für Feld, wo er sie bekommt. Er tippt sie selbst im Reiter „Einstellungen“ ein.
+9. **Abschluss:** Verknüpfung auf den Desktop zu `APP.bat` anbieten und sagen, wie er später Wünsche äußert.
+
+## Netzwerk-Oberflächen (kein Umbau nötig)
+Reiter „Einstellungen → Netzwerk-Oberflächen“: je Zeile `Name = Adresse`, danach Neustart. Alternativ
+`oberflaechen` in `config.json`. Meldet ein Gerät „Datenschutzfehler“ (selbst ausgestelltes Zertifikat),
+kann er auf der Seite „Erweitert → Weiter“ klicken. Nur wenn er es ausdrücklich will, trägst du genau diese
+Adresse (`ip:port`) in `OHNE_PRUEFUNG` in `browser.py` ein und sagst ihm, dass dort dann nicht mehr geprüft
+wird, ob wirklich sein Gerät antwortet.
 
 ## Schritt 2: Anpassen
 Platzhalter im Code: Adressen `192.0.2.x`, Ordner `C:\Werkstatt\...`, `\\NAS\...`,
