@@ -16,6 +16,7 @@
 | Grocy | Vorräte und Einkaufsliste | Grocy-Server und API-Schlüssel |
 | Home Assistant | Die echte Home-Assistant-Oberfläche in der Zentrale (Einstellungen, Updates, alles), Drucker einschalten | Home Assistant und Token |
 | STL, 3MF, CAD, Platinen, Code, Projekte | Dateien finden, mit Vorschau sortieren, Projekte planen | Ordner auf deinem PC |
+| Netzwerk-Oberflächen | Proxmox, Zigbee2MQTT, Router und andere Weboberflächen als eigene Reiter, direkt in der Zentrale | Adressen in den Einstellungen („Name = Adresse“) |
 | Etiketten | Etiketten gestalten und drucken | Niimbot D101 oder Windows-Drucker |
 | Jarvis und KI-Funktionen | Fragen stellen, Dateien benennen, Etiketten aus Foto | Anthropic-API-Schlüssel |
 | Browser, Generatoren, Kosten | Modelle herunterladen, Box nach Maß, Druckkosten | Kosten erst nach der Anpassung |

@@ -253,6 +253,10 @@
           <label class="dlg-field"><span>Adresse</span><input id="setHaUrl" placeholder="http://homeassistant.local:8123"></label>
           <label class="dlg-field"><span>Zugriffstoken</span><input id="setHaToken" type="password"></label>
         </fieldset>
+        <fieldset><legend>🖥 Netzwerk-Oberflächen</legend>
+          <p class="hint">Je Zeile „Name = Adresse“. Jede bekommt einen eigenen Reiter (nach dem Neustart).</p>
+          <textarea id="setNetz" rows="6" placeholder="Proxmox = https://192.0.2.10:8006"></textarea>
+        </fieldset>
         <fieldset><legend>🎙 Sprachassistent</legend>
           <label class="dlg-field"><span>Anthropic-Schlüssel</span><input id="setAiKey" type="password" placeholder="sk-ant-…"></label>
         </fieldset>
@@ -331,7 +335,7 @@
 // parallele Abrufe an den lokalen Server brechen unter Windows gelegentlich ab.
 (async () => {
   const files = ["lib/niimbluelib.min.js", "lib/qrcode.js", "lib/JsBarcode.all.min.js",
-    "js/core.js", "js/mehrfach.js", "js/tasten.js", "js/labels.js", "js/printer.js", "js/kacheln.js", "js/partdb.js", "js/grocy.js", "js/spoolman.js", "js/etiketten.js", "js/drucker.js", "js/gcodeview.js", "js/gcodes.js", "js/werkzeuge.js", "js/bestellen.js", "js/surfen.js", "js/teileliste.js", "js/vorhaben.js", "js/dateien.js", "js/main.js", "js/symbole.js", "js/shell.js", "js/inspektor.js", "js/bibliothek.js", "js/neu.js", "js/kiste.js", "js/jarvis.js", "js/projekte.js", "js/geraete.js", "js/generatoren.js", "js/ordnen.js", "js/kosten.js"];
+    "js/core.js", "js/mehrfach.js", "js/tasten.js", "js/labels.js", "js/printer.js", "js/kacheln.js", "js/partdb.js", "js/grocy.js", "js/spoolman.js", "js/etiketten.js", "js/drucker.js", "js/gcodeview.js", "js/gcodes.js", "js/werkzeuge.js", "js/bestellen.js", "js/surfen.js", "js/teileliste.js", "js/vorhaben.js", "js/dateien.js", "js/main.js", "js/symbole.js", "js/shell.js", "js/inspektor.js", "js/bibliothek.js", "js/neu.js", "js/kiste.js", "js/jarvis.js", "js/projekte.js", "js/geraete.js", "js/generatoren.js", "js/ordnen.js", "js/kosten.js", "js/netz.js"];
   const load = (src) => new Promise((ok, fail) => {
     const s = document.createElement("script");
     s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(); };

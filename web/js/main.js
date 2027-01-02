@@ -15,6 +15,7 @@ $("setSave").onclick = () => guard(async () => {
     grocy: { url: $("setGrUrl").value, key: $("setGrKey").value },
     spoolman: { url: $("setSmUrl").value },
     anthropic: { key: $("setAiKey").value },
+    oberflaechen: Object.fromEntries($("setNetz").value.split("\n").filter(z => z.includes("=")).map(z => [z.slice(0, z.indexOf("=")).trim(), z.slice(z.indexOf("=") + 1).trim()])),
     ha: { url: $("setHaUrl").value, token: $("setHaToken").value },
   } });
   $("setPdToken").value = $("setGrKey").value = $("setAiKey").value = $("setHaToken").value = "";

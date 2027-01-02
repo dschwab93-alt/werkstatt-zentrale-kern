@@ -76,6 +76,7 @@ PORT = 8766
 URL = f"http://127.0.0.1:{PORT}/"
 
 DEFAULT_CONFIG = {
+    "oberflaechen": {},
     "partdb": {"url": "", "token": ""},
     "grocy": {"url": "", "key": ""},
     "spoolman": {"url": ""},
@@ -89,7 +90,10 @@ def load_config():
     cfg = json.loads(json.dumps(DEFAULT_CONFIG))
     if CONFIG_FILE.exists():
         for k, v in json.loads(CONFIG_FILE.read_text(encoding="utf-8-sig")).items():
-            cfg.setdefault(k, {}).update(v)
+            if k == "oberflaechen":
+                cfg[k] = v  # die eigene Liste ersetzt die Vorgabe ganz
+            else:
+                cfg.setdefault(k, {}).update(v)
     return cfg
 
 
@@ -355,6 +359,9 @@ class Handler(SimpleHTTPRequestHandler):
                     s: {k: (bool(v) if (s, k) in SECRETS or s == "esphome" else v) for k, v in c.items()} for s, c in CFG.items()})
             if p == "/api/settings" and method == "POST":
                 new = json.loads(self.body() or b"{}")
+                if "oberflaechen" in new:
+                    CFG["oberflaechen"] = {str(n).strip(): str(u).strip() for n, u in new.pop("oberflaechen").items()
+                                           if str(u).strip().startswith(("http://", "https://"))}
                 for s, c in new.items():
                     for k, v in c.items():
                         if ((s, k) in SECRETS or s == "esphome") and not v:
@@ -623,10 +630,17 @@ class Handler(SimpleHTTPRequestHandler):
                     if not CFG["ha"].get("url"):
                         raise HttpError(412, "Home Assistant: Adresse unter Einstellungen eintragen")
                     browser.HA = CFG["ha"]["url"].rstrip("/")
+                wer = str(d.get("wer") or "")
+                if wer.startswith("g:"):
+                    if wer[2:] not in CFG["oberflaechen"]:
+                        raise HttpError(404, "Oberfläche nicht eingerichtet")
+                    browser.ADRESSEN[wer] = CFG["oberflaechen"][wer[2:]]
+                else:
+                    wer = "ha" if wer == "ha" else "browser"
                 return self.send_json(200, browser.einbetten(
                     FENSTER[0] if FENSTER else None, lambda: CFG["anthropic"]["key"], str(LOKAL / "profil-browser"),
                     adresse, str(d.get("aktion") or ""), rahmen,
-                    wer="ha" if d.get("wer") == "ha" else "browser", frei=d.get("frei") is True))
+                    wer=wer, frei=d.get("frei") is True))
             if p == "/api/vorhaben" or p.startswith("/api/vorhaben/"):
                 merk = BASE / "vorhaben.json"
                 if p == "/api/vorhaben" and method == "GET":

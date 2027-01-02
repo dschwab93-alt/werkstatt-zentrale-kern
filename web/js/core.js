@@ -106,7 +106,7 @@ function showTab(name) {
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
   document.querySelectorAll("section.tab").forEach(s => s.hidden = s.id !== `tab-${name}`);
   store.set("tab", name);
-  document.querySelector("main").classList.toggle("breit", name === "etiketten" || name === "editor" || name === "esphome" || name === "ha" || name === "drucker" || name === "werkzeuge" || name === "dateien" || name === "dreimf" || name === "settings" || ["browser", "funde", "gcodes", "cad", "pcb", "code", "drucker1", "drucker2", "kosten"].includes(name) || name.startsWith("esp-"));
+  document.querySelector("main").classList.toggle("breit", name === "etiketten" || name === "editor" || name === "esphome" || name === "ha" || name === "drucker" || name === "werkzeuge" || name === "dateien" || name === "dreimf" || name === "settings" || ["browser", "funde", "gcodes", "cad", "pcb", "code", "drucker1", "drucker2", "kosten"].includes(name) || name.startsWith("esp-") || name.startsWith("g-"));
   const t = tabs[name];
   if (t && !t.loaded) { t.loaded = true; t.onShow?.(); }
 }

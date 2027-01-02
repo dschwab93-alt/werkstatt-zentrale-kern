@@ -139,6 +139,7 @@ def oeffnen(haupt, schluessel, suche="", seite=""):
 # Chromium (WebView2) direkt im Reiter „Browser“ der Zentrale.
 _reiter = {}  # "browser" (nur 3D-Seiten) und "ha" (Home Assistant ohne Browser-Leiste)
 HA = "http://192.0.2.3:8123"
+ADRESSEN = {}  # weitere Oberflächen aus den Einstellungen: "g:<Name>" -> Adresse
 # Backspace in der Webseite (außerhalb von Eingabefeldern) führt zurück zur Zentrale.
 ZURUECK_TASTE = """addEventListener("keydown", e => {
   const z = e.composedPath()[0];
@@ -162,7 +163,7 @@ class _Reiter:
         self.webview.Visible = False
         self.webview.CoreWebView2InitializationCompleted += self._bereit
         form.Controls.Add(self.webview)
-        self.webview.Source = Uri(HA if wer == "ha" else START)
+        self.webview.Source = Uri(HA if wer == "ha" else ADRESSEN.get(wer, START))
 
     def _bereit(self, sender, args):
         if not args.IsSuccess:
