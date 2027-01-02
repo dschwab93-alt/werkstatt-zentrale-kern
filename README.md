@@ -10,11 +10,17 @@ Ich habe dieses Programm für mich selbst gebaut, für meine Werkstatt, genau so
 
 Deshalb bekommst du hier **keine fertige Software**, sondern den Kern: die Idee, den Aufbau und alles, was ich schon eingebunden habe. Deine Werkstatt ist anders als meine, also machst du daraus **deine** Zentrale.
 
-## 🆓 Was du damit darfst
+## 🤝 Nimm es und mach deins draus
 
-**Alles.** Benutzen, umbauen, Teile rauswerfen, Neues dazubauen, weitergeben, auch verkaufen. Du musst niemanden fragen und mich nicht nennen ([Lizenz](LICENSE): MIT No Attribution).
+Benutzen, umbauen, Teile rauswerfen, Neues dazubauen, weitergeben: Mach damit, was dir Spaß macht. Ich erhebe **kein Copyright** darauf, du musst mich weder fragen noch nennen.
 
-Dafür gibt es keine Gewähr und keinen Support.
+Dafür gibt es **keine Garantie**, weder auf Funktionen noch auf sonst etwas.
+
+## ✅ Was ich voraussetze
+
+- Du kennst Claude ein bisschen.
+- Claude (die App mit dem Bereich „Code“) ist bei dir sauber eingerichtet und angemeldet.
+- Windows-PC und etwas Geduld.
 
 ## 🧰 Was schon drin ist
 
@@ -107,3 +113,7 @@ Mach ein Bildschirmfoto, gib es Claude und schreib dazu, was du erwartet hast.
 - Nicht dabei: 3D-Editor, die erwähnte Handy-App. ESPHome ist ausgeblendet.
 - Ohne Claude Code geht es auch von Hand: Python 3.12 installieren, `APP.bat` starten, Code selbst anpassen.
 - Fremdbibliotheken haben eigene Lizenzen: [FREMDLIZENZEN.md](FREMDLIZENZEN.md).
+
+## 💬 Fragen?
+
+Schreib mich gern an: auf GitHub unter [Issues](https://github.com/dschwab93-alt/werkstatt-zentrale-kern/issues) (kostenloses GitHub-Konto nötig). Ich antworte, wenn ich Zeit habe, versprechen kann ich nichts. Viel Spaß beim Bauen!
